@@ -73,6 +73,8 @@
       # };
     };
 
+    xdg.configFile."hypr/hyprland.lua".force = true;
+
     #   # "hypr/config.d/bind".text = ''
     #   #   splash = false
     #   #   preload = ${wallpaper}

@@ -5,6 +5,8 @@
       { directory = ".ssh"; mode = "0700"; }        # keys, ssh refuses them if others can read the directory
     ];
 
+    home.file.".ssh/config".force = true;
+
     programs.ssh = {
       enable               = true;
       package              = null;
