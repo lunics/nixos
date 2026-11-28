@@ -2,7 +2,6 @@
   flake.aspects.options.vars = { lib, ... }: with lib; {
     options._ = {
       microvm  = {
-        enable = mkEnableOption "";
         sops   = mkEnableOption "";
         vms = mkOption {
           type = types.attrsOf (types.submodule ({ name, ... }:{

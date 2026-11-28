@@ -21,7 +21,7 @@
   in {
     imports = [ inputs.microvm.nixosModules.host ];
 
-    config = lib.mkIf config._.microvm.enable (lib.mkMerge [
+    config = lib.mkMerge [
       {
         nix.settings = {
           substituters         = [ "https://microvm.cachix.org" ];
@@ -66,6 +66,6 @@
           serviceConfig.LoadCredential = map (secret: "${secret}:${secret-path secret}") vm.secrets;
         }) with-secrets;
       })
-    ]);
+    ];
   };
 }
