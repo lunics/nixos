@@ -9,6 +9,11 @@
 
     _.persistent-home.dirs = [ ".config/mozilla/firefox" ];    # profiles, the cache stays ephemeral
 
+    xdg.configFile = {
+      "mozilla/firefox/${config._.user}/user.js".force = true;
+      "mozilla/firefox/${config._.user}/.keep".force = true;
+    };
+
     ## break the symlink of profiles.ini
     # home.activation.fix_firefox_profiles = lib.hm.dag.entryAfter ["writeBoundary"] ''
     #   sed -i 's/IsRelative=1/IsRelative=0/' ${config._.firefox.path}/profiles.ini
