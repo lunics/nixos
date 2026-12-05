@@ -9,9 +9,9 @@
 
     _.persistent-home.dirs = [ ".config/mozilla/firefox" ];    # profiles, the cache stays ephemeral
 
-    xdg.configFile = {
-      "mozilla/firefox/${config._.user}/user.js".force = true;
-      "mozilla/firefox/${config._.user}/.keep".force = true;
+    home.file = {
+      "${config.xdg.configHome}/mozilla/firefox/${config._.user}/user.js".force = true;
+      "${config.xdg.configHome}/mozilla/firefox/${config._.user}/.keep".force = true;
     };
 
     ## break the symlink of profiles.ini
