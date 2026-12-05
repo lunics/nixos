@@ -1,6 +1,8 @@
 {
-  flake.aspects.git.homeManager = {
+  flake.aspects.git.homeManager = { config, ... }:{
     _.persistent-home.dirs = [ ".local/state/lazygit" ];    # recent repositories
+
+    home.file."${config.xdg.configHome}/lazygit/config.yml".force = true;
 
     programs.lazygit = {
       enable  = true;
