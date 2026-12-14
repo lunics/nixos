@@ -18,6 +18,7 @@
       ${_bin}/sleep 300
       ${_notify} -t 10000 -u critical "$_action in 10 seconds"
       ${_bin}/sleep 10
+      ${config._.profile}/bin/save_env    # unlike the aliases, a failure never cancels the sleep
       ${_bin}/systemctl "$_action"
     '';
   in {
