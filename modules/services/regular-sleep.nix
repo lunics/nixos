@@ -6,6 +6,12 @@
 
     # logind answers CanHibernate unprivileged: yes, no, na or challenge
     _script = pkgs.writeShellScript "regular-sleep" ''
+      # a calendar timer missed during a suspend fires on resume, whatever the hour
+      _now=$(${_bin}/date +%H%M)
+      if [ "$_now" -lt 2250 ] || [ "$_now" -ge 2300 ]; then
+        exit 0
+      fi
+
       _action=suspend
       if [ "$(${_bin}/busctl call org.freedesktop.login1 /org/freedesktop/login1 \
            org.freedesktop.login1.Manager CanHibernate)" = 's "yes"' ]; then
