@@ -18,6 +18,11 @@
           type    = types.str;
           default = "${config._.kubernetes.btrfs-subvol}/k3s";
         };
+        # holds one folder per microvm on the host, the folder of the vm itself in the guest
+        secrets-dir = mkOption {
+          type    = types.str;
+          default = "/run/k3s-secrets";
+        };
         # host side: the microvms running k3s, their secrets are copied and shared to them
         microvms = mkOption {
           type     = types.listOf types.str;
