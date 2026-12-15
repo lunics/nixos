@@ -1,6 +1,6 @@
 {
-  flake.aspects.k3s.nixos = { config, ... }:{
-    systemd.services.argo-cd-helm-chart = {
+  flake.aspects.k3s.nixos = { config, lib, ... }:{
+    systemd.services.argo-cd-helm-chart = lib.mkIf (config.services.k3s.role == "server") {
       description = "Provision Argo CD Helm Chart";
       wantedBy    = [ "multi-user.target" ];
       after       = [ "k3s.service" ];

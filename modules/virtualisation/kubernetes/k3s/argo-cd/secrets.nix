@@ -16,7 +16,7 @@
            ++ optional (tls-key == null)        "tls.key"
            ++ optional (tls-crt == null)        "tls.crt";
   in {
-    config = mkMerge [
+    config = mkIf (config.services.k3s.role == "server") (mkMerge [
       {
         assertions = [{
           assertion = missing == [];
@@ -57,6 +57,6 @@
           '';
         };
       })
-    ];
+    ]);
   };
 }

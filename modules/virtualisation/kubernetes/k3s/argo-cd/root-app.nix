@@ -1,6 +1,6 @@
 {
-  flake.aspects.k3s.nixos = { config, ... }:{
-    systemd.services.argo-cd-root-app = {
+  flake.aspects.k3s.nixos = { config, lib, ... }:{
+    systemd.services.argo-cd-root-app = lib.mkIf (config.services.k3s.role == "server") {
       description = "Provision Argo CD root application";
       wantedBy    = [ "multi-user.target" ];
       after       = [ "argo-cd-git-repo.service" ];
