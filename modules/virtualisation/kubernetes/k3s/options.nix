@@ -18,6 +18,14 @@
           type    = types.str;
           default = "${config._.kubernetes.btrfs-subvol}/k3s";
         };
+        # host side: the microvms running k3s, their secrets are copied and shared to them
+        microvms = mkOption {
+          type     = types.listOf types.str;
+          readOnly = true;
+          default  = attrNames (filterAttrs
+            (_: vm: vm.config.config.services.k3s.enable or false)
+            (config.microvm.vms or {}));
+        };
       };
 
       argo-cd-repo-url = mkOption {
