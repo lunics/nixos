@@ -2,7 +2,6 @@
   flake.aspects.options.vars = { config, lib, pkgs, ... }: with lib; {
     options._ = {
       k3s = {
-        enable = mkEnableOption "";
         user = mkOption {
           type    = types.str;
           default = "kube";
