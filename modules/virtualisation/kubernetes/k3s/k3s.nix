@@ -2,15 +2,20 @@
   flake.aspects = { aspects, ... }:{
     k3s = {
       includes = with aspects; [kube];
-      nixos = { config, pkgs, ... }:{
+      nixos = { config, lib, pkgs, ... }:
+      let
+        server = config.services.k3s.role == "server";
+      in {
         services.k3s = {
           enable       = true;
           package      = pkgs.k3s;
-          role         = "server";              # server, agent
-          disableAgent = false;                 # false = the master node will also also schedules workloads (when rol = server); true = in worker node mode, needs role = agent too
-          clusterInit  = false;                 # true = for HA cluster with an embedded etcd
+          role         = lib.mkDefault "server"; # server, agent
+          disableAgent = false;                  # false = the master node will also also schedules workloads (when rol = server); true = in worker node mode, needs role = agent too
+          clusterInit  = false;                  # true = for HA cluster with an embedded etcd
+          serverAddr   = lib.mkIf (!server) "https://${config._.k3s.master-node-ip}:6443";
           extraFlags   = toString ([
             "--data-dir=${config._.k3s.data-dir}"
+          ] ++ lib.optionals server [
             "--write-kubeconfig-mode \"0600\""  # /etc/rancher/k3s/k3s.yaml
             "--tls-san ${config._.hostname}"    # required to use the API server by its hostname
             "--disable traefik"
@@ -56,7 +61,6 @@
           # token =           # WARNING: exposes your token unencrypted
           # configPath =      # file path containing the k3s YAML config
           # environmentFile = # file path containing environment variables
-          # serverAddr = "https://10.0.0.10:6443";
         };
 
         # merged into the btrfs layout by the disk aspect, the data dir lives there
