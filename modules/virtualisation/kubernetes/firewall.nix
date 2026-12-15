@@ -2,6 +2,10 @@
   flake.aspects.kube.nixos = { ... }:{
     networking.firewall = {
       enable = true;
+      trustedInterfaces = [
+        "cni0"      # pod-to-pod bridge
+        "flannel.1" # flannel vxlan tunnel
+      ];
       allowedTCPPorts = [
         80
         443
