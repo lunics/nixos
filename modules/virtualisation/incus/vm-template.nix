@@ -44,7 +44,9 @@
               "security.secureboot" = lib.boolToString vm.secureboot;
             };
             devices = {
-              root = { type = "disk"; path = "/"; pool = pool; size = vm.disk; };
+              # root before the installer iso, ovmf skips the empty disk on first boot then boots the installed system
+              root = { type = "disk"; path = "/"; pool = pool; size = vm.disk; }
+                // lib.optionalAttrs (vm.iso != null) { "boot.priority" = "10"; };
               eth0 = { type = "nic"; name = "eth0"; network = network; }
                 // lib.optionalAttrs (vm.hwaddr != null) { hwaddr         = vm.hwaddr; }
                 // lib.optionalAttrs (vm.ip     != null) { "ipv4.address" = vm.ip; };
