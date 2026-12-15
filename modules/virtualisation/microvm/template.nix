@@ -18,6 +18,7 @@
       system.stateVersion = lib.mkDefault host.system.nixos.release;
 
       networking.hostName = lib.mkDefault vm.name;
+      _.hostname          = lib.mkDefault vm.name;
 
       _.net.addr.ipv4 = lib.mkDefault vm.ip;
 
