@@ -12,6 +12,10 @@
             type    = types.nullOr types.str;
             default = null;                             # e.g. images:nixos/unstable, see incus image list images: nixos
           };
+          iso = mkOption {
+            type    = types.nullOr types.str;
+            default = null;                             # absolute host path to an installer iso, used instead of image, kept out of the closure
+          };
           cpu = mkOption {
             type    = types.nullOr types.ints.positive;
             default = null;
