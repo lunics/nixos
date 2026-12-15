@@ -20,13 +20,17 @@
       "client-admin-persistent.crt" = { mode = "0644"; dest = "client-admin-persistent.crt"; };
     };
 
+    # a microvm reads the files its host shares, see microvm/k3s-secrets.nix
+    guest = config.microvm.guest.enable or false;
+
     # clan returns /no-such-path for a generator declared but not yet generated, sops then takes over
     cert-path = name:
       let
         clan-path = config.clan.core.vars.generators.kubernetes-pki.files.${name}.path or null;
         sops-path = config.sops.secrets."kube/${name}".path or null;
       in
-        if clan-path != null && clan-path != "/no-such-path" then clan-path else sops-path;
+        if guest then "${config._.k3s.secrets-dir}/kubernetes-pki/${name}"
+        else if clan-path != null && clan-path != "/no-such-path" then clan-path else sops-path;
 
     missing = filter (name: cert-path name == null) (attrNames certs);
 
