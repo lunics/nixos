@@ -1,6 +1,6 @@
 {
-  flake.aspects.k3s.nixos = { config, ... }:{
-    systemd.tmpfiles.rules = [
+  flake.aspects.k3s.nixos = { config, lib, ... }:{
+    systemd.tmpfiles.rules = lib.mkIf (config.services.k3s.role == "server") [
       # "d /opt/k3s 0775 {config._.user} data -"
       # "d /opt/k3s/data 0775 {config._.user} data -"
       # "d /home/${user}/.kube 0775 {config._.user} data -"
