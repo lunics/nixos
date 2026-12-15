@@ -57,6 +57,8 @@
       message   = "openbao-unsealer needs a static _.net.addr.ipv4 for api_addr and cluster_addr";
     }];
 
+    _.openbao.role = "unsealer";                  # gates the clan vars generators of its secrets
+
     services.openbao = {
       enable    = true;
       package   = pkgs.openbao;

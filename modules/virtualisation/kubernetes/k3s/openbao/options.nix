@@ -1,6 +1,10 @@
 {
   flake.aspects.options.vars = { lib, ... }: with lib; {
     options._ = {
+      openbao.role = mkOption {
+        type    = types.enum ["standalone" "unsealer"];
+        default = "standalone";
+      };
       openbao.snapshot = {
         enable = mkOption {
           type    = types.bool;
