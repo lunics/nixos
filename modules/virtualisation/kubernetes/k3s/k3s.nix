@@ -5,6 +5,9 @@
       nixos = { config, lib, pkgs, ... }:
       let
         server = config.services.k3s.role == "server";
+        # a microvm reads the token its host shares, see microvm/k3s-secrets.nix
+        token  = if config.microvm.guest.enable or false then "${config._.k3s.secrets-dir}/k3s-token/token"
+                 else config.clan.core.vars.generators.k3s-token.files.token.path or null;
       in {
         services.k3s = {
           enable       = true;
@@ -57,7 +60,7 @@
           #   mode = "nftables";
           # };
 
-          # tokenFile = /var/lib/rancher/k3s/server/token;
+          tokenFile = lib.mkIf (token != null && token != "/no-such-path") token;
           # token =           # WARNING: exposes your token unencrypted
           # configPath =      # file path containing the k3s YAML config
           # environmentFile = # file path containing environment variables
