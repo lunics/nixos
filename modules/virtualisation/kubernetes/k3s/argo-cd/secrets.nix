@@ -1,12 +1,16 @@
 {
   flake.aspects.k3s.nixos = { config, lib, pkgs, ... }: with lib; let
+    # a microvm reads the files its host shares, see microvm/k3s-secrets.nix
+    guest = config.microvm.guest.enable or false;
+
     # clan returns /no-such-path for a generator declared but not yet generated, sops then takes over
     resolve = gen: file: sops-name:
       let
         clan-path = config.clan.core.vars.generators.${gen}.files.${file}.path or null;
         sops-path = config.sops.secrets.${sops-name}.path or null;
       in
-        if clan-path != null && clan-path != "/no-such-path" then clan-path else sops-path;
+        if guest then "${config._.k3s.secrets-dir}/${gen}/${file}"
+        else if clan-path != null && clan-path != "/no-such-path" then clan-path else sops-path;
 
     admin-password = resolve "argo-cd-admin-password" "password-hash" "argo-cd/admin-password";
     tls-key        = resolve "argo-cd-tls"            "tls.key"       "kube/tls.key";

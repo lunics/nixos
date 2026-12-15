@@ -3,7 +3,9 @@
     # clan returns /no-such-path for a generator declared but not yet imported, sops then takes over
     clan-key = config.clan.core.vars.generators.argo-cd-ssh-kube-repo.files.id_ed25519.path or null;
     sops-key = config.sops.secrets."argo-cd/ssh-kube-repo".path or null;
-    ssh-key  = if clan-key != null && clan-key != "/no-such-path" then clan-key else sops-key;
+    # a microvm reads the files its host shares, see microvm/k3s-secrets.nix
+    ssh-key  = if config.microvm.guest.enable or false then "${config._.k3s.secrets-dir}/argo-cd-ssh-kube-repo/id_ed25519"
+               else if clan-key != null && clan-key != "/no-such-path" then clan-key else sops-key;
   in {
     config = mkIf (config.services.k3s.role == "server") (mkMerge [
       {
