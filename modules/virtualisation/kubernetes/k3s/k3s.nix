@@ -66,6 +66,12 @@
         # merged into the btrfs layout by the disk aspect, the data dir lives there
         _.disk.subvolumes."/kubernetes".mountpoint = config._.kubernetes.btrfs-subvol;
 
+        # the node password must outlive an ephemeral /etc or the server rejects the node
+        systemd.tmpfiles.rules = [
+          "d  ${config._.k3s.data-dir}/node 0700 root root -"
+          "L+ /etc/rancher/node             -    -    -    - ${config._.k3s.data-dir}/node"
+        ];
+
         ## delete later if we can generate the k3s.yaml
         # systemd.services.k3s.postStart = ''
         #   if [ -f /etc/rancher/k3s/k3s.yaml ]; then
