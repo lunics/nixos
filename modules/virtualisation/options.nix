@@ -1,7 +1,6 @@
 {
   flake.aspects.options.vars = { lib, ... }: with lib; {
     options._ = {
-      k0s      = mkEnableOption "";
       docker   = mkEnableOption "";
       podman   = mkEnableOption "";
       waydroid = mkEnableOption "";

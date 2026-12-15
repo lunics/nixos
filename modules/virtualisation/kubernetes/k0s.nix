@@ -4,17 +4,17 @@
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  flake.aspects.k0s.nixos = { config, lib, pkgs, ... }:{
+  flake.aspects.k0s.nixos = { config, pkgs, ... }:{
     imports = [ inputs.k0s.nixosModules.default ];
 
-    config = lib.mkIf config._.k0s {
+    config = {
       environment.systemPackages = with pkgs; [
         inputs.k0s.packages.${pkgs.stdenv.hostPlatform.system}.k0s
         k0sctl      # bootstrapping and management tool for k0s clusters
       ];
 
       services.k0s = {
-        enable      = false;
+        enable      = true;
         packages    = inputs.k0s.packages.${pkgs.stdenv.hostPlatform.system}.k0s;
         role        = "single";    # controller, controller+worker, worker, single
         dataDir     = "${config._.kubernetes.btrfs-subvol}/k0s";
