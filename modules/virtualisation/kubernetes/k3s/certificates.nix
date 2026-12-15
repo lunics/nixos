@@ -32,7 +32,7 @@
 
     tls-dir = "${config._.k3s.data-dir}/server/tls";
   in {
-    config = mkIf (config._.k3s.enable) (mkMerge [
+    config = mkMerge [
       {
         assertions = [{
           assertion = missing == [];
@@ -51,6 +51,6 @@
           '';
         };
       })
-    ]);
+    ];
   };
 }

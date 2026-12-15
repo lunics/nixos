@@ -5,7 +5,7 @@
     sops-key = config.sops.secrets."argo-cd/ssh-kube-repo".path or null;
     ssh-key  = if clan-key != null && clan-key != "/no-such-path" then clan-key else sops-key;
   in {
-    config = mkIf (config._.k3s.enable) (mkMerge [
+    config = mkMerge [
       {
         assertions = [{
           assertion = ssh-key != null;
@@ -48,6 +48,6 @@
           '';
         };
       })
-    ]);
+    ];
   };
 }
