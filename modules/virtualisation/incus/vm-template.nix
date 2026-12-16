@@ -6,10 +6,10 @@
       ];
       nixos = { config, lib, ... }:
       let
-        incus   = config.virtualisation.incus.package;
-        vms     = lib.attrValues config._.incus-vms;
-        network = "incus-vms";                          # also the bridge interface name, 15 chars max
-        pool    = "incus-vms";
+        incus-pkg = config.virtualisation.incus.package;
+        vms       = lib.attrValues config._.incus-vms;
+        network   = "incus-vms";                        # also the bridge interface name, 15 chars max
+        pool      = "incus-vms";
       in lib.mkIf (vms != []) {
         assertions = lib.concatMap (vm: map (opt: {
           assertion = vm.${opt} != null;
@@ -68,19 +68,19 @@
           };
           # installer attached on the instance, the profile is preseeded before the iso volume exists
           script = (if vm.iso == null then ''
-            ${incus}/bin/incus info ${vm.name} >/dev/null 2>&1 \
-              || ${incus}/bin/incus init ${vm.image} ${vm.name} --vm --profile ${vm.name}
+            ${incus-pkg}/bin/incus info ${vm.name} >/dev/null 2>&1 \
+              || ${incus-pkg}/bin/incus init ${vm.image} ${vm.name} --vm --profile ${vm.name}
           '' else ''
-            ${incus}/bin/incus storage volume show ${pool} ${vm.name}-installer >/dev/null 2>&1 \
-              || ${incus}/bin/incus storage volume import ${pool} ${lib.escapeShellArg vm.iso} ${vm.name}-installer --type=iso
-            if ! ${incus}/bin/incus info ${vm.name} >/dev/null 2>&1; then
-              ${incus}/bin/incus init ${vm.name} --empty --vm --profile ${vm.name}
-              ${incus}/bin/incus config device add ${vm.name} installer disk \
+            ${incus-pkg}/bin/incus storage volume show ${pool} ${vm.name}-installer >/dev/null 2>&1 \
+              || ${incus-pkg}/bin/incus storage volume import ${pool} ${lib.escapeShellArg vm.iso} ${vm.name}-installer --type=iso
+            if ! ${incus-pkg}/bin/incus info ${vm.name} >/dev/null 2>&1; then
+              ${incus-pkg}/bin/incus init ${vm.name} --empty --vm --profile ${vm.name}
+              ${incus-pkg}/bin/incus config device add ${vm.name} installer disk \
                 pool=${pool} source=${vm.name}-installer boot.priority=1
             fi
           '') + ''
-            ${incus}/bin/incus info ${vm.name} | grep -q '^Status: RUNNING' \
-              || ${incus}/bin/incus start ${vm.name}
+            ${incus-pkg}/bin/incus info ${vm.name} | grep -q '^Status: RUNNING' \
+              || ${incus-pkg}/bin/incus start ${vm.name}
           '';
         }) vms);
       };

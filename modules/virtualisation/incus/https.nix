@@ -21,10 +21,10 @@
 
     incus.nixos = { config, lib, pkgs, ... }:
     let
-      https  = config._.incus-https;
-      incus  = config.virtualisation.incus.package;
+      https     = config._.incus-https;
+      incus-pkg = config.virtualisation.incus.package;
       # clan returns /no-such-path for a generator declared but not yet generated
-      client = config.clan.core.vars.generators.incus-client.files."client.crt".path or null;
+      client    = config.clan.core.vars.generators.incus-client.files."client.crt".path or null;
     in lib.mkIf https.enable {
       # disabling it later does not unset core.https_address, the preseed never removes anything
       virtualisation.incus.preseed.config."core.https_address" = "${https.address}:${toString https.port}";
@@ -43,8 +43,8 @@
         };
         script = ''
           fingerprint=$(openssl x509 -in ${client} -noout -fingerprint -sha256 | sed 's/.*=//; s/://g' | tr A-F a-f)
-          ${incus}/bin/incus config trust show "$fingerprint" >/dev/null 2>&1 \
-            || ${incus}/bin/incus config trust add-certificate ${client} --name incus-client
+          ${incus-pkg}/bin/incus config trust show "$fingerprint" >/dev/null 2>&1 \
+            || ${incus-pkg}/bin/incus config trust add-certificate ${client} --name incus-client
         '';
       };
     };
