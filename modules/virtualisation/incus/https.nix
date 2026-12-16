@@ -21,10 +21,11 @@
 
     incus.nixos = { config, lib, pkgs, ... }:
     let
-      https     = config._.incus-https;
-      incus-pkg = config.virtualisation.incus.package;
-      # clan returns /no-such-path for a generator declared but not yet generated
-      client    = config.clan.core.vars.generators.incus-client.files."client.crt".path or null;
+      https      = config._.incus-https;
+      incus-pkg  = config.virtualisation.incus.package;
+      # a public var throws on .path until generated, exists is the only safe check
+      client-crt = config.clan.core.vars.generators.incus-client.files."client.crt" or null;
+      client     = if client-crt != null && client-crt.exists then client-crt.path else null;
     in lib.mkIf https.enable {
       # disabling it later does not unset core.https_address, the preseed never removes anything
       virtualisation.incus.preseed.config."core.https_address" = "${https.address}:${toString https.port}";
@@ -32,11 +33,11 @@
       networking.firewall.allowedTCPPorts = lib.mkIf https.open-firewall [ https.port ];
 
       # trusts the client certificate of the incus-client generator, replaces the trust token
-      systemd.services.incus-trust-client = lib.mkIf (client != null && client != "/no-such-path") {
+      systemd.services.incus-trust-client = lib.mkIf (client != null) {
         wantedBy = [ "multi-user.target" ];
         after    = [ "incus-preseed.service" ];
         requires = [ "incus.service" ];
-        path     = [pkgs.openssl pkgs.gnused];
+        path     = [pkgs.openssl pkgs.gnused pkgs.coreutils];
         serviceConfig = {
           Type            = "oneshot";
           RemainAfterExit = true;
