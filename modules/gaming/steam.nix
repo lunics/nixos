@@ -20,9 +20,9 @@
         steam-unwrapped
       ];
     };
-    nixos = { config, pkgs, ... }:{
+    nixos = { pkgs, ... }:{
       programs.steam = {
-        enable  = config._.steam;
+        enable  = true;
         package = pkgs.steam;
         #         pkgs.steam.override {
         #   extraEnv = {

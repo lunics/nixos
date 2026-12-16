@@ -1,8 +1,8 @@
 {
-  flake.aspects.gamemode.nixos = { config, ... }:{
+  flake.aspects.gamemode.nixos = {
     programs.gamemode = {
-      enable       = config._.gamemode; # daemon that greatly improves game performance by applying temporary OS optimizations
-      enableRenice = true;              # enable CAP_SYS_NICE on gamemoded to support lowering process niceness
+      enable       = true;  # daemon that greatly improves game performance by applying temporary OS optimizations
+      enableRenice = true;  # enable CAP_SYS_NICE on gamemoded to support lowering process niceness
       # settings = {
       #   general = {
       #     renice = 10;

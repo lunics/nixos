@@ -1,7 +1,7 @@
 {
-  flake.aspects.gamescope.nixos = { config, ... }:{
+  flake.aspects.gamescope.nixos = {
     programs.gamescope = {
-      enable     = config._.gamescope;
+      enable     = true;
       capSysNice = false;   # add cap_sys_nice capability to the GameScope binary so that it may renice itself
       # env = {
       #   __NV_PRIME_RENDER_OFFLOAD = "1";
