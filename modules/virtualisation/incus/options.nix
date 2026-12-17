@@ -45,10 +45,11 @@
       default = {};
       # example = { penguin = { image = "images:nixos/unstable"; cpu = 4; memory = "4GiB"; disk = "40GiB"; }; };
     };
-    # read by the incus-client generator in nixos-hosts
+    # set by the incus-client aspect, read by the incus-client generator in nixos-hosts
     options._.incus-client.enable = mkOption {
-      type    = types.bool;
-      default = false;                                  # true on a machine running opentofu against the incus hosts
+      type     = types.bool;
+      default  = false;
+      internal = true;                                  # include the incus-client aspect instead of setting it
     };
   };
 }
