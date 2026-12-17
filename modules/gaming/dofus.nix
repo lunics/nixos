@@ -20,5 +20,10 @@
       noDisplay = true;
       mimeType  = [ "x-scheme-handler/zaap" ];
     };
+
+    xdg.mimeApps = {
+      enable = true;
+      defaultApplications."x-scheme-handler/zaap" = [ "ankama-url.desktop" ];
+    };
   };
 }
