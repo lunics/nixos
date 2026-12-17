@@ -62,6 +62,26 @@
             || ${incus-pkg}/bin/incus config trust add-certificate ${client} --name incus-client
         '';
       } ]);
+
+      # incusd does not retry a failed bind, unset then set reopens the listener without a daemon restart
+      systemd.services.incus-https-listen = lib.mkMerge [ retry {
+        wantedBy = [ "multi-user.target" ];
+        after    = [ "incus-preseed.service" ];
+        requires = [ "incus.service" ];
+        path     = [pkgs.iproute2 pkgs.gnugrep];
+        serviceConfig = {
+          Type            = "oneshot";
+          RemainAfterExit = true;                       # rerun by an incus restart through requires
+        };
+        # a failing set exits through set -e, the retry unsets again
+        script = ''
+          listening() { ss -Htln "sport = :${toString https.port}" | grep -q .; }
+          listening && exit 0
+          ${incus-pkg}/bin/incus config unset core.https_address || true
+          ${incus-pkg}/bin/incus config set core.https_address ${lib.escapeShellArg "${https.address}:${toString https.port}"}
+          listening
+        '';
+      } ];
     };
   };
 }
