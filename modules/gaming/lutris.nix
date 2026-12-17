@@ -1,5 +1,7 @@
 {
   flake.aspects.lutris.homeManager = { pkgs, ... }:{
+    key = "aspects/lutris";   # make the key static so the module system dedups this aspect when included by several others
+
     _.persistent-home.dirs = [
       ".config/lutris"         # game configurations
       ".local/share/lutris"    # library database, runners, wine prefixes
