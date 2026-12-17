@@ -26,9 +26,23 @@
       # a public var throws on .path until generated, exists is the only safe check
       client-crt = config.clan.core.vars.generators.incus-client.files."client.crt" or null;
       client     = if client-crt != null && client-crt.exists then client-crt.path else null;
+      # retried every 10s for 10min, the address or the resolver may not be up yet at boot
+      retry = {
+        after                 = ["network-online.target" "nss-lookup.target"];
+        wants                 = ["network-online.target" "nss-lookup.target"];
+        startLimitBurst       = 60;
+        startLimitIntervalSec = 600;
+        serviceConfig = {
+          Restart    = "on-failure";
+          RestartSec = "10s";
+        };
+      };
     in lib.mkIf https.enable {
       # disabling it later does not unset core.https_address, the preseed never removes anything
       virtualisation.incus.preseed.config."core.https_address" = "${https.address}:${toString https.port}";
+
+      # at boot it fails when started before the dns resolver is up, hence the ordering and the retries
+      systemd.services.incus-preseed = retry;
 
       networking.firewall.allowedTCPPorts = lib.mkIf https.open-firewall [ https.port ];
 
