@@ -1,5 +1,5 @@
 {
-  flake.aspects.devops.homeManager = { config, pkgs, ... }:{ 
+  flake.aspects.kube-client.homeManager = { config, pkgs, ... }:{ 
     programs.zsh.zplug = {
       enable    = true;
       zplugHome = "${config.programs.zsh.dotDir}/zplug";

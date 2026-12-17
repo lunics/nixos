@@ -1,5 +1,5 @@
 {
-  flake.aspects.devops.homeManager = { config, lib, pkgs, ... }:
+  flake.aspects.terraform.homeManager = { config, pkgs, ... }:
   let
     token-dir   = "${config._.local_share}/openbao";
     config-path = "${config._.dot_config}/openbao/config.hcl";
@@ -13,36 +13,34 @@
       esac
     '';
   in {
-    config = lib.mkIf config._.terraform {
-      _.persistent-home.dirs = [
-        ".terraform.d"                                            # tofu login credentials
-        { directory = ".local/share/openbao"; mode = "0700"; }    # bao token, through the token helper
+    _.persistent-home.dirs = [
+      ".terraform.d"                                            # tofu login credentials
+      { directory = ".local/share/openbao"; mode = "0700"; }    # bao token, through the token helper
+    ];
+
+    systemd.user.sessionVariables.BAO_CONFIG_PATH = config-path;    # bao run by user services sees the token helper too
+
+    xdg.configFile."openbao/config.hcl".text = ''
+      token_helper = "${token-helper}"
+    '';
+
+    home = {
+      packages = with pkgs; [
+        opentofu
+        openbao       # free fork of vault, the cli is bao and still reads the VAULT_* variables
+        # tofu-ls       # openTofu language server
+        # tfmigrate     # terraform/opentofu state migration tool for GitOps
+        # tenv          # openTofu, Terraform, Terragrunt and Atmos version manager written in Go
+        # terragrunt
+        # tgswitch      # cli tool to switch between different versions of terragrunt
+        # atmos         # universal Tool for DevOps and Cloud Automation (works with terraform, helm, helmfile, etc)
       ];
 
-      systemd.user.sessionVariables.BAO_CONFIG_PATH = config-path;    # bao run by user services sees the token helper too
+      sessionVariables.BAO_CONFIG_PATH = config-path;
 
-      xdg.configFile."openbao/config.hcl".text = ''
-        token_helper = "${token-helper}"
-      '';
-
-      home = {
-        packages = with pkgs; [
-          opentofu
-          openbao       # free fork of vault, the cli is bao and still reads the VAULT_* variables
-          # tofu-ls       # openTofu language server
-          # tfmigrate     # terraform/opentofu state migration tool for GitOps
-          # tenv          # openTofu, Terraform, Terragrunt and Atmos version manager written in Go
-          # terragrunt
-          # tgswitch      # cli tool to switch between different versions of terragrunt
-          # atmos         # universal Tool for DevOps and Cloud Automation (works with terraform, helm, helmfile, etc)
-        ];
-
-        sessionVariables.BAO_CONFIG_PATH = config-path;
-
-        shellAliases = {
-          tf    = "tofu";
-          vault = "bao";
-        };
+      shellAliases = {
+        tf    = "tofu";
+        vault = "bao";
       };
     };
   };
