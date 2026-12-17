@@ -1,6 +1,6 @@
 {
-  # on options, included by every host: a client machine does not include the incus aspect
-  flake.aspects.options.nixos = { config, lib, ... }:
+  # included by the client machines, which do not include the incus aspect
+  flake.aspects.incus-client.nixos = { config, lib, ... }:
   let
     client    = config._.incus-client.enable;
     generator = config.clan.core.vars.generators.incus-client or null;     # null on non-clan machines
@@ -8,7 +8,7 @@
     user      = config.users.users.${config._.user};
     dir       = "${user.home}/.config/incus";                              # default config dir of the incus cli and of the opentofu incus provider
   in {
-    # optionalAttrs, not mkIf: mkIf still forces the path names, so the user, on every host
+    # optionalAttrs, not mkIf: mkIf still forces the path names, so the user, even when disabled
     systemd.tmpfiles.settings = lib.optionalAttrs (client && generator != null) {
       incus-client = {
         "${user.home}/.config".d = { user = user.name; inherit (user) group; mode = "0755"; };
