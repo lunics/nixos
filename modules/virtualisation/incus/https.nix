@@ -47,7 +47,7 @@
       networking.firewall.allowedTCPPorts = lib.mkIf https.open-firewall [ https.port ];
 
       # trusts the client certificate of the incus-client generator, replaces the trust token
-      systemd.services.incus-trust-client = lib.mkIf (client != null) {
+      systemd.services.incus-trust-client = lib.mkIf (client != null) (lib.mkMerge [ retry {
         wantedBy = [ "multi-user.target" ];
         after    = [ "incus-preseed.service" ];
         requires = [ "incus.service" ];
@@ -61,7 +61,7 @@
           ${incus-pkg}/bin/incus config trust show "$fingerprint" >/dev/null 2>&1 \
             || ${incus-pkg}/bin/incus config trust add-certificate ${client} --name incus-client
         '';
-      };
+      } ]);
     };
   };
 }
