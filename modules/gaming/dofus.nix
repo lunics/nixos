@@ -6,6 +6,7 @@
       export WINEPREFIX="${config.home.homeDirectory}/Games/ankama-launcher"
       export PROTONPATH="${pkgs.proton-ge-bin.steamcompattool}"
       export GAMEID="umu-default"
+      export UMU_CONTAINER_NSENTER=1   # re-enter the running launcher's container instead of starting a new one
       exec ${pkgs.umu-launcher}/bin/umu-run \
         "$WINEPREFIX/drive_c/Program Files/Ankama/Ankama Launcher/Ankama Launcher.exe" "$1" \
         >> /tmp/ankama-url.log 2>&1
