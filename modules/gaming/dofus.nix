@@ -1,0 +1,24 @@
+{
+  flake.aspects.dofus.homeManager = { config, pkgs, ... }:
+  let
+    ankama-url = pkgs.writeShellScript "ankama-url" ''
+      echo "$(date '+%F %T') $*" >> /tmp/ankama-url.log
+      export WINEPREFIX="${config.home.homeDirectory}/Games/ankama-launcher"
+      export PROTONPATH="${pkgs.proton-ge-bin.steamcompattool}"
+      export GAMEID="umu-default"
+      exec ${pkgs.umu-launcher}/bin/umu-run \
+        "$WINEPREFIX/drive_c/Program Files/Ankama/Ankama Launcher/Ankama Launcher.exe" "$1" \
+        >> /tmp/ankama-url.log 2>&1
+    '';
+  in {
+    home.packages = [ pkgs.umu-launcher ];
+
+    # zaap:// callback from the browser login back into the windows launcher
+    xdg.desktopEntries.ankama-url = {
+      name      = "Ankama Launcher (zaap)";
+      exec      = "${ankama-url} %u";
+      noDisplay = true;
+      mimeType  = [ "x-scheme-handler/zaap" ];
+    };
+  };
+}
