@@ -1,30 +1,36 @@
 {
-  flake.aspects.dofus.homeManager = { config, pkgs, ... }:
-  let
-    ankama-url = pkgs.writeShellScript "ankama-url" ''
-      echo "$(date '+%F %T') $*" >> /tmp/ankama-url.log
-      export WINEPREFIX="${config.home.homeDirectory}/Games/ankama-launcher"
-      export PROTONPATH="${pkgs.proton-ge-bin.steamcompattool}"
-      export GAMEID="umu-default"
-      export UMU_CONTAINER_NSENTER=1   # re-enter the running launcher's container instead of starting a new one
-      exec ${pkgs.umu-launcher}/bin/umu-run \
-        "$WINEPREFIX/drive_c/Program Files/Ankama/Ankama Launcher/Ankama Launcher.exe" "$1" \
-        >> /tmp/ankama-url.log 2>&1
-    '';
-  in {
-    home.packages = [ pkgs.umu-launcher ];
+  flake.aspects = { aspects, ... }:{
+    dofus = {
+      includes = with aspects; [ lutris ];
 
-    # zaap:// callback from the browser login back into the windows launcher
-    xdg.desktopEntries.ankama-url = {
-      name      = "Ankama Launcher (zaap)";
-      exec      = "${ankama-url} %u";
-      noDisplay = true;
-      mimeType  = [ "x-scheme-handler/zaap" ];
-    };
+      homeManager = { config, pkgs, ... }:
+      let
+        ankama-url = pkgs.writeShellScript "ankama-url" ''
+          echo "$(date '+%F %T') $*" >> /tmp/ankama-url.log
+          export WINEPREFIX="${config.home.homeDirectory}/Games/ankama-launcher"
+          export PROTONPATH="${pkgs.proton-ge-bin.steamcompattool}"
+          export GAMEID="umu-default"
+          export UMU_CONTAINER_NSENTER=1   # re-enter the running launcher's container instead of starting a new one
+          exec ${pkgs.umu-launcher}/bin/umu-run \
+            "$WINEPREFIX/drive_c/Program Files/Ankama/Ankama Launcher/Ankama Launcher.exe" "$1" \
+            >> /tmp/ankama-url.log 2>&1
+        '';
+      in {
+        home.packages = [ pkgs.umu-launcher ];
 
-    xdg.mimeApps = {
-      enable = true;
-      defaultApplications."x-scheme-handler/zaap" = [ "ankama-url.desktop" ];
+        # zaap:// callback from the browser login back into the windows launcher
+        xdg.desktopEntries.ankama-url = {
+          name      = "Ankama Launcher (zaap)";
+          exec      = "${ankama-url} %u";
+          noDisplay = true;
+          mimeType  = [ "x-scheme-handler/zaap" ];
+        };
+
+        xdg.mimeApps = {
+          enable = true;
+          defaultApplications."x-scheme-handler/zaap" = [ "ankama-url.desktop" ];
+        };
+      };
     };
   };
 }
