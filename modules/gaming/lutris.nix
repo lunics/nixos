@@ -22,6 +22,7 @@
         # protonup          # Proton GE
       ];
       runners = {
+        wine.settings.system.env.UMU_CONTAINER_NSENTER = "1";   # expose each game's container so a 2nd umu-run joins it
         # "wine".package = pkgs.wine64;
         #  cemu.package = pkgs.cemu;
         #  pcsx2.config = {
