@@ -1,5 +1,5 @@
 {
-  flake.aspects.packages.homeManager = { config, ... }:{
+  flake.aspects.packages.homeManager = { ... }:{
     _.persistent-home.dirs = [ ".local/share/direnv" ];    # allowed .envrc list
 
     programs.direnv = {   # required by clan
@@ -7,7 +7,7 @@
       enableZshIntegration = true;
 
       mise = {
-        enable  = config._.mise;
+        enable  = false;
       };
       nix-direnv = {
         enable  = false;
