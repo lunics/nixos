@@ -39,5 +39,35 @@
         };
       };
     };
+
+    nfs-server.nixos = { config, lib, ... }: with lib;
+    let
+      nfs     = config._.nfs-server;
+      clients = concatStringsSep " " (mapAttrsToList (client: c: "${client}(${c.export-options})") nfs.clients);
+    in {
+      assertions = [
+        {
+          assertion = nfs.exports != [];
+          message   = "nfs-server: _.nfs-server.exports is empty";
+        }
+        {
+          assertion = nfs.clients != {};
+          message   = "nfs-server: _.nfs-server.clients is empty";
+        }
+      ];
+
+      services.nfs = {
+        server = {
+          enable  = true;
+          exports = concatMapStrings (path: "${path} ${clients}\n") nfs.exports;
+        };
+        settings.nfsd = {
+          vers3     = false;          # nfsv4 only, a single tcp port and no mountd/statd to expose
+          "vers4.0" = false;
+        };
+      };
+
+      _.persistent-system.dirs = [ "/var/lib/nfs" ];   # v4 client state, lets clients reclaim their locks after a reboot
+    };
   };
 }
