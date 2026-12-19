@@ -22,24 +22,6 @@ in {
           type    = types.str;
           default = "rw,sync,no_subtree_check,root_squash";
         };
-        firewall = {
-          sources = mkOption {
-            type    = types.listOf types.str;
-            default = [];         # ips or cidrs allowed on 2049/tcp, empty allows every source
-          };
-          ipv4 = mkOption {
-            type    = types.bool;
-            default = true;
-          };
-          ipv6 = mkOption {
-            type    = types.bool;
-            default = false;
-          };
-          net-iface = mkOption {
-            type    = types.nullOr types.str;
-            default = null;       # opens 2049/tcp on this interface only, null opens it on every interface
-          };
-        };
       };
     };
 
@@ -48,6 +30,7 @@ in {
     nfs-server.nixos = { config, lib, ... }: with lib;
     let
       nfs     = config._.nfs-server;
+      net     = config._.net;
       clients = concatStringsSep " " (mapAttrsToList (client: c: "${client}(${c.export-options})") nfs.clients);
     in {
       assertions = [
@@ -72,11 +55,10 @@ in {
         };
       };
 
-      # nfsv4, the only port left once v3 is off, sources and interfaces set in _.nfs-server.firewall
+      # nfsv4, the only port left once v3 is off, the host sets its sources
       _.firewall.rules.nfs-server = {
         tcp-ports = [ 2049 ];
-        inherit (nfs.firewall) sources ipv4 ipv6;
-        ifaces    = optional (nfs.firewall.net-iface != null) nfs.firewall.net-iface;
+        ifaces    = mkDefault (optional (net.ext-interface != "") net.ext-interface);  # an unset uplink opens every interface
       };
 
       _.persistent-system.dirs = [ "/var/lib/nfs" ];   # v4 client state, lets clients reclaim their locks after a reboot
