@@ -1,13 +1,10 @@
 # advanced network setup: bridge on virtual veth0 + NAT + TAP interfaces + DHCP
 # https://microvm-nix.github.io/microvm.nix/advanced-network.html
 {
-  flake.aspects.networkd-bridge-nat.nixos = { config, lib, ... }:{
-    # the vms leave the host through that uplink, nat only resolves it from the default route
-    assertions = [{
-      assertion = config._.net.ext-interface != "";
-      message   = "networkd-bridge-nat needs _.net.ext-interface, the vms reach the lan through that uplink.";
-    }];
-
+  flake.aspects.networkd-bridge-nat.nixos = { config, lib, ... }:
+  let
+    ipv6 = lib.any (i: i.ipv6.enable) (lib.attrValues config._.ifaces);
+  in {
     systemd.network = {
       netdevs."10-microvm".netdevConfig = {
         Kind = "bridge";
@@ -27,11 +24,11 @@
         }) (lib.filterAttrs (_: vm: vm.mac != "" && vm.ip != "") config._.microvm.vms);
         addresses = [{
           Address = "10.0.0.1/24";
-        }] ++ lib.optional config._.net.ipv6 {
+        }] ++ lib.optional ipv6 {
           Address = "fd12:3456:789a::1/64";
         };
         linkConfig.RequiredForOnline = "no";  # host-only bridge, never routable
-        ipv6Prefixes = [] ++ lib.optional config._.net.ipv6 {
+        ipv6Prefixes = [] ++ lib.optional ipv6 {
           ipv6PrefixConfig.Prefix = "fd12:3456:789a::/64";
         };
       };
