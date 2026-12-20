@@ -11,9 +11,7 @@
       enable = true;
       config = {
         addRouteTablesToIPRoute2 = true;
-        networkConfig = {
-          IPv6PrivacyExtensions = config._.net.ipv6;
-        };
+        networkConfig = {};   # ipv6 privacy is set per link from _.ifaces.<role>.ipv6.privacy
         routeTables  = {};
         dhcpV6Config = {};
         dhcpV4Config = {};
