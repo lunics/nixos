@@ -33,7 +33,7 @@
               };
               ip = mkOption {
                 type    = types.str;
-                default = "";               # bare address, fills _.net.addr.ipv4 in the guest
+                default = "";               # bare address, fills _.ifaces.eth.ipv4.addr in the guest
               };
               nix-store-shared = mkOption {
                 type    = types.bool;

@@ -20,7 +20,8 @@
       networking.hostName = lib.mkDefault vm.name;
       _.hostname          = lib.mkDefault vm.name;
 
-      _.net.addr.ipv4 = lib.mkDefault vm.ip;
+      # the guest interface name varies with the hypervisor, only its address is known here
+      _.ifaces.eth.ipv4.addr = lib.mkDefault vm.ip;
 
       # precondition of the network below, upstream only sets it under optimize.enable
       networking.useNetworkd = lib.mkDefault true;
