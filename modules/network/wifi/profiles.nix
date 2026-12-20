@@ -1,5 +1,8 @@
 {
-  flake.aspects.wifi.nixos = { config, lib, ... }: with lib; {
+  flake.aspects.wifi.nixos = { config, lib, ... }: with lib;
+  let
+    wifi = config._.ifaces.wifi or null;
+  in {
     networking.networkmanager.ensureProfiles.profiles = mapAttrs (ssid: psk: {
       connection = {
         id   = ssid;
@@ -18,6 +21,8 @@
       ipv6 = {
         addr-gen-mode = "default";
         method        = "auto";
+      } // optionalAttrs (wifi != null) {
+        ip6-privacy   = if wifi.ipv6.privacy then 2 else 0;   # 2 prefers the temporary address
       };
     }) config._.wifi;
 
