@@ -50,14 +50,15 @@
         matchConfig.Name = "br0";
         # gateway/DNS stay optional so a DHCP or RA-configured LAN needs no value
         networkConfig = {
-          Address      = [ "${uplink.ipv4.addr}/${toString uplink.ipv4.prefix}" ]
-                         ++ lib.optional (uplink.ipv6.enable && uplink.ipv6.addr != "")
-                              "${uplink.ipv6.addr}/${toString uplink.ipv6.prefix}";
-          IPv6AcceptRA = uplink.ipv6.enable;
-          Gateway      = lib.filter (g: g != "") ([ uplink.ipv4.gateway ]
-                         ++ lib.optional uplink.ipv6.enable uplink.ipv6.gateway);
+          Address               = [ "${uplink.ipv4.addr}/${toString uplink.ipv4.prefix}" ]
+                                  ++ lib.optional (uplink.ipv6.enable && uplink.ipv6.addr != "")
+                                       "${uplink.ipv6.addr}/${toString uplink.ipv6.prefix}";
+          IPv6AcceptRA          = uplink.ipv6.enable;
+          IPv6PrivacyExtensions = uplink.ipv6.enable && uplink.ipv6.privacy;
+          Gateway               = lib.filter (g: g != "") ([ uplink.ipv4.gateway ]
+                                  ++ lib.optional uplink.ipv6.enable uplink.ipv6.gateway);
         } // lib.optionalAttrs (config._.nameservers != []) {
-          DNS          = config._.nameservers;
+          DNS                   = config._.nameservers;
         };
         linkConfig.RequiredForOnline = "routable";
       };
