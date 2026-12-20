@@ -30,7 +30,7 @@ in {
     nfs-server.nixos = { config, lib, ... }: with lib;
     let
       nfs     = config._.nfs-server;
-      net     = config._.net;
+      uplink  = config._.ifaces.${config._.uplink}.name;
       clients = concatStringsSep " " (mapAttrsToList (client: c: "${client}(${c.export-options})") nfs.clients);
     in {
       assertions = [
@@ -58,7 +58,7 @@ in {
       # nfsv4, the only port left once v3 is off, the host sets its sources
       _.firewall.rules.nfs-server = {
         tcp-ports = [ 2049 ];
-        ifaces    = mkDefault (optional (net.ext-interface != "") net.ext-interface);  # an unset uplink opens every interface
+        ifaces    = mkDefault (optional (uplink != "") uplink);  # a nameless uplink opens every interface
       };
 
       _.persistent-system.dirs = [ "/var/lib/nfs" ];   # v4 client state, lets clients reclaim their locks after a reboot
