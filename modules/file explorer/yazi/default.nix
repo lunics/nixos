@@ -12,7 +12,6 @@
       plugins = {
         inherit (pkgs.yaziPlugins) smart-enter;
         inherit (pkgs.yaziPlugins) rich-preview;
-        inherit (pkgs.yaziPlugins) restore;
         inherit (pkgs.yaziPlugins) duckdb;
         inherit (pkgs.yaziPlugins) full-border;
         inherit (pkgs.yaziPlugins) no-status;
