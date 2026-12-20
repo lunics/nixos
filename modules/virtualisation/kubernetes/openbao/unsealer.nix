@@ -2,7 +2,7 @@
   # always unsealed instance providing transit auto-unseal to other vaults
   flake.aspects.openbao-unsealer.nixos = { config, pkgs, ... }:
   let
-    ip    = config._.net.addr.ipv4;
+    ip    = config._.ifaces.${config._.uplink}.ipv4.addr;
     creds = "/run/credentials/openbao.service";
     # native hcl: the json settings sort keys and break the request order
     self-init = pkgs.writeText "self-init.hcl" ''
@@ -54,7 +54,7 @@
   in {
     assertions = [{
       assertion = ip != "";
-      message   = "openbao-unsealer needs a static _.net.addr.ipv4 for api_addr and cluster_addr";
+      message   = "openbao-unsealer needs a static ipv4.addr on the _.uplink interface for api_addr and cluster_addr";
     }];
 
     _.openbao.role = "unsealer";                  # gates the clan vars generators of its secrets
