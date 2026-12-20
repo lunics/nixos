@@ -22,36 +22,6 @@
         default = [];
       };
 
-      net = {
-        ipv6 = mkEnableOption "";   # toggle globally ipv6
-
-        ext-interface = mkOption {
-          type    = types.str;
-          default = "";
-        };
-
-        gateway = mkOption {
-          type    = types.str;
-          default = "";
-        };
-
-        nameservers = mkOption {
-          type    = types.listOf types.str;
-          default = [];
-        };
-
-        addr = {                    # used in static allocation
-          ipv4 = mkOption {
-            type    = types.str;
-            default = "";
-          };
-          ipv6 = mkOption {
-            type    = types.str;
-            default = "";
-          };
-        };
-      };
-
       ifaces = mkOption {           # keyed by role, e.g. eth, wifi, br0
         type = types.attrsOf (types.submodule ({ name, ... }: {
           options = {
