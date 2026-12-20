@@ -46,7 +46,8 @@
             };
 
             ipv6 = {
-              enable = mkEnableOption "";
+              enable  = mkEnableOption "";
+              privacy = mkEnableOption "";   # temporary addresses for outgoing connections, clients only
               addr = mkOption {     # bare address, empty keeps SLAAC/DHCPv6
                 type    = types.str;
                 default = "";
