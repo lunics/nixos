@@ -1,8 +1,8 @@
 {
   flake.aspects.nix.nixos = { config, ... }:{
     nix.settings = {
-      allowed-users = [ "*" ];        # users allowed to connect to the Nix daemon, @group to add new group
-      trusted-users = [ "root" ]      # users that have additional rights, required for deploy-rs
+      allowed-users = ["@wheel"];     # users allowed to connect to the Nix daemon, trusted-users are allowed implicitly
+      trusted-users = ["root"]        # users that have additional rights, required for deploy-rs
         ++config._.nix.trusted-users;
 
       experimental-features = [
