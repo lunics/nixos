@@ -43,34 +43,20 @@
               name   = pool;
               driver = "dir";                   # btrfs, zfs, lvm for snapshots and copy-on-write
             }];
+
+            # profiles = [{
+            #   name    = "default";
+            #   devices = {
+            #     eth0 = { name = "eth0"; network = "incusbr0"; type = "nic"; };
+            #     root = { path = "/"; pool = "default"; size = "35GiB"; type = "disk"; };
+            #   };
+            # }];
           };
-          # preseed = {
-          #   networks = [{
-          #     name   = "incusbr0";
-          #     type   = "bridge";
-          #     config = {
-          #       "ipv4.address" = "10.0.100.1/24";
-          #       "ipv4.nat"     = "true";
-          #     };
-          #   }];
-          #   profiles = [{
-          #     name    = "default";
-          #     devices = {
-          #       eth0 = { name = "eth0"; network = "incusbr0"; type = "nic"; };
-          #       root = { path = "/"; pool = "default"; size = "35GiB"; type = "disk"; };
-          #     };
-          #   }];
-          #   storage_pools = [{
-          #     name   = "default";
-          #     driver = "dir";
-          #     config.source = "/var/lib/incus/storage-pools/default";
-          #   }];
-          # };
         };
 
         networking.firewall.trustedInterfaces = [ network ];  # dhcp and dns from incus on the bridge
 
-        users.extraGroups.incus-admin.members = [ "${config._.user}" ];
+        users.extraGroups.incus-admin.members = ["${config._.user}"];
 
         _.persistent-system.dirs = [
           "/var/lib/incus"    # instances, storage pools, profiles and the server certificate
