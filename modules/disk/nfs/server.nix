@@ -11,14 +11,14 @@ in {
         };
         clients = mkOption {      # ips, cidrs or domains, e.g. "192.168.1.0/24", "laptop.lan", "*.lan"
           type    = types.attrsOf (types.submodule {
-            options.export-options = mkOption {
+            options.options = mkOption {
               type    = types.str;
-              default = config._.nfs-server.export-options;
+              default = config._.nfs-server.options;
             };
           });
           default = {};
         };
-        export-options = mkOption {
+        options = mkOption {
           type    = types.str;
           default = "rw,sync,no_subtree_check,root_squash";
         };
@@ -31,7 +31,7 @@ in {
     let
       nfs     = config._.nfs-server;
       uplink  = config._.ifaces.${config._.uplink}.name;
-      clients = concatStringsSep " " (mapAttrsToList (client: c: "${client}(${c.export-options})") nfs.clients);
+      clients = concatStringsSep " " (mapAttrsToList (client: c: "${client}(${c.options})") nfs.clients);
     in {
       assertions = [
         {
