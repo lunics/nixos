@@ -14,6 +14,10 @@
 
     _.persistent-home.dirs = [".local/state/dms"];    # session.json: weather location, night mode, runtime toggles
 
+    # the shell rewrites session.json in place, and its legacy dir migration moves one in, both of
+    # which replace the hm symlink with a real file and abort the next activation
+    xdg.stateFile."dms/session.json".force = true;
+
     programs.dank-material-shell = {
       enable = true;
 
