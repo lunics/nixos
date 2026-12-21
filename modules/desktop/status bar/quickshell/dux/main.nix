@@ -57,7 +57,7 @@
             {
               id = "sysmon";
               enabled = true;
-              separator = "separate";
+              separator = "gap";  # one pill for both metrics, separate would draw one per entry
               metrics = [
                 { device = "cpu";    vals = ["usage"]; }
                 { device = "memory"; vals = ["used"];  }
