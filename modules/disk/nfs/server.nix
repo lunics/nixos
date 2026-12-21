@@ -53,6 +53,8 @@ in {
           vers3     = false;          # nfsv4 only, a single tcp port and no mountd/statd to expose
           "vers4.0" = false;
         };
+        idmapd.settings = {};         # merged over nixpkgs: General.Domain from networking.domain, Method = nsswitch
+        # extraConfig   = "";         # deprecated, nixpkgs asserts it against the settings.nfsd above
       };
 
       # nfsv4, the only port left once v3 is off, the host sets its sources
