@@ -71,6 +71,10 @@
           # popupTransparency instead, which paints an opaque panel across the whole width
           followInterfaceStyle = false;
           transparency = 0.0;
+
+          # an opacity, not a transparency: 0.7 leaves the section background 30% see-through
+          widgetFollowInterfaceStyle = false;
+          widgetTransparency = 0.7;
           squareCorners = false;
           noBackground = false;
           widgetStyle = "segments";  # one background per section instead of one per widget
