@@ -49,8 +49,16 @@
           rightWidgets = [ 
             "music" 
             "weather" 
-            "cpuUsage" 
-            "memUsage" 
+            # settings v49 merged cpuUsage and memUsage into one sysmon widget
+            {
+              id = "sysmon";
+              enabled = true;
+              separator = "separate";
+              metrics = [
+                { device = "cpu";    vals = ["usage"]; }
+                { device = "memory"; vals = ["used"];  }
+              ];
+            }
             "notificationButton" 
             "battery" 
             "controlCenterButton" 
@@ -59,13 +67,14 @@
           spacing = 4;
           innerPadding = 4;
           bottomGap = 0;
-          widgetTransparency = 8.0;
+          # without followInterfaceStyle the bar ignores transparency and follows
+          # popupTransparency instead, which paints an opaque panel across the whole width
+          followInterfaceStyle = false;
           transparency = 0.0;
           squareCorners = false;
           noBackground = false;
           maximizeWidgetIcons = false;
           maximizeWidgetText = false;
-          removeWidgetPadding = false;
           widgetPadding = 8;
           gothCornersEnabled = false;
           gothCornerRadiusOverride = false;
@@ -91,7 +100,7 @@
           maximizeDetection = true;
           useOverlayLayer = false;
           scrollEnabled = true;
-          scrollXBehavior = "column";
+          scrollXBehavior = "focusWindow";
           scrollYBehavior = "workspace";
           shadowIntensity = 0;
           shadowOpacity = 60;
