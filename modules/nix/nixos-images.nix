@@ -25,7 +25,10 @@ in {
     nixos-images.nixos = { pkgs, ... }:
     let
       iroh      = iso-installer.iroh-secret != "";
-      iroh-addr = "127.0.0.2";   # own loopback address, so sshd tells dumbpipe connections apart
+      # remote doors to sshd, each on its own loopback address so sshd tells them apart
+      tor-addr  = "127.0.0.1";
+      iroh-addr = "127.0.0.2";
+      remote-addrs = [ tor-addr ] ++ lib.optional iroh iroh-addr;
       # same dumbpipe as the one generating the ticket, iroh breaks its protocol between 0.x versions
       dumbpipe = inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.dumbpipe;
     in {
@@ -45,12 +48,18 @@ in {
         PubkeyAuthentication   = true;
       };
 
-      # keys only over dumbpipe, passwords kept for the lan and console
-      services.openssh.extraConfig = lib.mkIf iroh (lib.mkAfter ''
-        Match LocalAddress ${iroh-addr}
+      # keys only over tor and iroh, passwords kept for the lan and console
+      services.openssh.extraConfig = lib.mkAfter ''
+        Match LocalAddress ${lib.concatStringsSep "," remote-addrs}
           PasswordAuthentication no
           KbdInteractiveAuthentication no
-      '');
+      '';
+
+      # tor hidden ssh service, already on in nixos-images, made explicit with its target
+      tor-ssh.enable = true;
+      services.tor.relay.onionServices.hidden-ssh.map = lib.mkForce [
+        { port = 22; target = { addr = tor-addr; port = 22; }; }
+      ];
 
       # sshd exposed over iroh, modelled on clan-core's p2p-ssh-iroh service
       systemd.services.iso-installer-iroh = lib.mkIf iroh {
