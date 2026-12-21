@@ -26,8 +26,8 @@ in {
     let
       iroh      = iso-installer.iroh-secret != "";
       # remote doors to sshd, each on its own loopback address so sshd tells them apart
-      tor-addr  = "127.0.0.1";
-      iroh-addr = "127.0.0.2";
+      iroh-addr = "127.0.0.1";
+      tor-addr  = "127.0.0.2";
       remote-addrs = [ tor-addr ] ++ lib.optional iroh iroh-addr;
       # same dumbpipe as the one generating the ticket, iroh breaks its protocol between 0.x versions
       dumbpipe = inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.dumbpipe;
