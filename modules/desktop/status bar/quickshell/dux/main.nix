@@ -73,6 +73,7 @@
           transparency = 0.0;
           squareCorners = false;
           noBackground = false;
+          widgetStyle = "segments";  # one background per section instead of one per widget
           maximizeWidgetIcons = false;
           maximizeWidgetText = false;
           widgetPadding = 8;
