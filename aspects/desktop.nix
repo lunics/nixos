@@ -16,7 +16,7 @@
 
       # STATUS BAR
       # hyprpanel
-      dms
+      dux
       # caelestia
 
       hyprlock

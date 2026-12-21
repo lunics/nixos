@@ -1,18 +1,18 @@
 { inputs, ... }:{
-  flake-file.inputs.dms = {
-    url = "github:AvengeMedia/DankMaterialShell";
+  flake-file.inputs.dux = {
+    url = "github:duxlabs-dev/dux-shell";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  flake.aspects.dms.homeManager = { config, ... }:
+  flake.aspects.dux.homeManager = { config, ... }:
   let
     dms-is-locker = config._.lock-screen == "dms";
   in {
-    imports = [ inputs.dms.homeModules.dank-material-shell ];
+    imports = [ inputs.dux.homeModules.dank-material-shell ];
 
-    _.status_bar = "dms";
+    _.status_bar = "dux";
 
-    _.persistent-home.dirs = [ ".local/state/DankMaterialShell" ];    # session.json: weather location, night mode, runtime toggles
+    _.persistent-home.dirs = [".local/state/dms"];    # session.json: weather location, night mode, runtime toggles
 
     programs.dank-material-shell = {
       enable = true;
@@ -44,7 +44,7 @@
           position = 0;
           screenPreferences = [ "all" ];
           showOnLastDisplay = true;
-          leftWidgets = [ "workspaceSwitcher" ] ++ config._.dms_left_widgets;
+          leftWidgets = ["workspaceSwitcher"] ++ config._.dux-left-widgets;
           centerWidgets = [ "clock" ];
           rightWidgets = [ 
             "music" 

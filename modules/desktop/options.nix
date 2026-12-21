@@ -21,7 +21,7 @@
         default = {};
       };
 
-      dms_left_widgets = mkOption {
+      dux-left-widgets = mkOption {
         type    = types.listOf types.str;
         default = [];
       };

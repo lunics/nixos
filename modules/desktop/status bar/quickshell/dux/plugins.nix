@@ -1,11 +1,11 @@
 { inputs, ... }:{
-  flake-file.inputs.dms-plugin-registry = {
-    url = "github:AvengeMedia/dms-plugin-registry";
+  flake-file.inputs.dux-plugin-registry = {
+    url = "github:duxlabs-dev/dux-plugin-registry";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  flake.aspects.dms.homeManager = { config, pkgs, ... }:{
-    imports = [ inputs.dms-plugin-registry.nixosModules.default ];
+  flake.aspects.dux.homeManager = { config, pkgs, ... }:{
+    imports = [ inputs.dux-plugin-registry.nixosModules.default ];
 
     programs.dank-material-shell = {
       managePluginSettings = true;

@@ -1,7 +1,7 @@
 {
   flake.aspects.pomodoro.homeManager = { config, lib, pkgs, ... }:{
-    config = lib.mkIf (config._.status_bar == "dms"){
-      _.dms_left_widgets = [ "pomodoro" ];
+    config = lib.mkIf (config._.status_bar == "dux"){
+      _.dux-left-widgets = ["pomodoro"];
 
       programs.dank-material-shell = {
         plugins.pomodoro.src = pkgs.symlinkJoin {
