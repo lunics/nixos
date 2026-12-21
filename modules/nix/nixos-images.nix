@@ -15,8 +15,20 @@ in {
     default = {};
   };
 
+  # iroh secret key of the iso (openssl rand -hex 32), "" builds the iso without iroh
+  options.iso-installer.iroh-secret = lib.mkOption {
+    type    = lib.types.str;
+    default = "";
+  };
+
   config.flake.aspects = {
-    nixos-images.nixos = {
+    nixos-images.nixos = { pkgs, ... }:
+    let
+      iroh      = iso-installer.iroh-secret != "";
+      iroh-addr = "127.0.0.2";   # own loopback address, so sshd tells dumbpipe connections apart
+      # same dumbpipe as the one generating the ticket, iroh breaks its protocol between 0.x versions
+      dumbpipe = inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system}.dumbpipe;
+    in {
       imports = [
         inputs.nixos-images.nixosModules.image-installer
         self.modules.nixos.location
@@ -33,6 +45,38 @@ in {
         PubkeyAuthentication   = true;
       };
 
+      # keys only over dumbpipe, passwords kept for the lan and console
+      services.openssh.extraConfig = lib.mkIf iroh (lib.mkAfter ''
+        Match LocalAddress ${iroh-addr}
+          PasswordAuthentication no
+          KbdInteractiveAuthentication no
+      '');
+
+      # sshd exposed over iroh, modelled on clan-core's p2p-ssh-iroh service
+      systemd.services.iso-installer-iroh = lib.mkIf iroh {
+        description = "Expose sshd via dumbpipe (iroh)";
+        after       = ["network-online.target" "sshd.service"];
+        wants       = [ "network-online.target" ];
+        wantedBy    = [ "multi-user.target" ];
+
+        serviceConfig = {
+          # the secret ends up in the store, as the whole iso does
+          LoadCredential  = "iroh-secret:${pkgs.writeText "iso-installer-iroh-secret" iso-installer.iroh-secret}";
+          ExecStart       = "${pkgs.writeShellScript "iso-installer-iroh" ''
+            export IROH_SECRET
+            IROH_SECRET="$(cat "$CREDENTIALS_DIRECTORY/iroh-secret")"
+            exec ${dumbpipe}/bin/dumbpipe listen-tcp --host ${iroh-addr}:22
+          ''}";
+          Restart         = "always";
+          RestartSec      = 5;
+          DynamicUser     = true;
+          ProtectSystem   = "strict";
+          ProtectHome     = true;
+          PrivateTmp      = true;
+          NoNewPrivileges = true;
+        };
+      };
+
       services.tlp = {
         enable   = true;
         settings = {
@@ -47,6 +91,7 @@ in {
 
   # root ssh access to the iso
   #   from nixos-hosts: nix run .#build-iso-installer   iso-installer.ssh-keys + random password shown on the console
+  #                                                     + iroh (dumbpipe ticket) when iso-installer.iroh-secret is set, keys only
   #   from nixos:       nix build .#iso-installer       random password shown on the console only
   #                     nix build .#iso-installer -o ~/.cache/iso-installer/result   out link in the user cache instead of ./result
   config.perSystem ={ system, ... }: lib.optionalAttrs (lib.hasSuffix "-linux" system) {
