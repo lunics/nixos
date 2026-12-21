@@ -8,8 +8,8 @@
       let
         incus-pkg = config.virtualisation.incus.package;
         vms       = lib.attrValues config._.incus-vms;
-        network   = "incus-vms";                        # also the bridge interface name, 15 chars max
-        pool      = "incus-vms";
+        network   = "incus-vms";                        # declared in main.nix
+        pool      = "incus-vms";                        # declared in main.nix
       in lib.mkIf (vms != []) {
         assertions = lib.concatMap (vm: map (opt: {
           assertion = vm.${opt} != null;
@@ -19,23 +19,8 @@
           message   = "_.incus-vms.${vm.name}: set exactly one of image or iso";
         }]) vms;
 
-        # preseed has no instances, it declares the shared network and pool and one profile per vm
+        # preseed has no instances, it declares one profile per vm
         virtualisation.incus.preseed = {
-          networks = [{
-            name   = network;
-            type   = "bridge";
-            config = {
-              "ipv4.address" = "10.0.100.1/24";
-              "ipv4.nat"     = "true";
-              "ipv6.address" = "none";
-            };
-          }];
-
-          storage_pools = [{
-            name   = pool;
-            driver = "dir";                             # btrfs, zfs, lvm for snapshots and copy-on-write
-          }];
-
           profiles = map (vm: {
             name   = vm.name;
             config = {
@@ -53,8 +38,6 @@
             };
           }) vms;
         };
-
-        networking.firewall.trustedInterfaces = [ network ];    # dhcp and dns from incus on the bridge
 
         # creates each vm once, then only starts it, deleting it is left to incus delete
         systemd.services = lib.listToAttrs (map (vm: lib.nameValuePair "incus-vm-${vm.name}" {

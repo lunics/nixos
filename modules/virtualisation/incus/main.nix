@@ -4,7 +4,11 @@
       includes = with aspects; [
         nftables
       ];
-      nixos = { config, lib, pkgs, ... }:{
+      nixos = { config, lib, pkgs, ... }:
+      let
+        network = "incus-vms";                  # also the bridge interface name, 15 chars max
+        pool    = "incus-vms";
+      in {
         virtualisation.incus = {
           enable            = true;
           package           = pkgs.incus-lts;   # pkgs.incus for the feature release
@@ -23,7 +27,23 @@
           };
 
           # re-applied at each activation, creates or overwrites entities but never removes them
-          preseed = lib.mkDefault null;         # mkDefault so another aspect can set it
+          # network and pool shared by the vms of vm-template.nix and the ones created by opentofu
+          preseed = {
+            networks = [{
+              name   = network;
+              type   = "bridge";
+              config = {
+                "ipv4.address" = "10.0.100.1/24";
+                "ipv4.nat"     = "true";
+                "ipv6.address" = "none";
+              };
+            }];
+
+            storage_pools = [{
+              name   = pool;
+              driver = "dir";                   # btrfs, zfs, lvm for snapshots and copy-on-write
+            }];
+          };
           # preseed = {
           #   networks = [{
           #     name   = "incusbr0";
@@ -47,6 +67,8 @@
           #   }];
           # };
         };
+
+        networking.firewall.trustedInterfaces = [ network ];  # dhcp and dns from incus on the bridge
 
         users.extraGroups.incus-admin.members = [ "${config._.user}" ];
 
