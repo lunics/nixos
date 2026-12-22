@@ -6,7 +6,7 @@
       enableZshIntegration  = false;    # no Ctrl r / Ctrl t / Alt c widgets
       enableBashIntegration = false;
       enableFishIntegration = false;
-      defaultOptions = ["--reverse" "--border rounded" "--prompt '> '" "--gutter ' '"];
+      defaultOptions = ["--reverse" "--border rounded" "--prompt '> '" "--gutter ' '" "--no-scrollbar"];
       colors = {
         "bg+"   = "-1";         # no background on the selected line
         gutter  = "-1";
