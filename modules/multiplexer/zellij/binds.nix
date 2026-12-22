@@ -11,6 +11,7 @@
         ## placeholder bind, replace with real keybinds
         { bind = { _args = ["Alt n"]; NewTab = {}; }; }
         { bind = { _args = ["Alt Space"]; ToggleTab = {}; }; }    # back to the previously focused tab
+        { bind = { _args = ["Alt q"]; CloseTab = {}; }; }         # close the current tab, like the preset Ctrl t x
         { bind = { _args = ["Ctrl Alt h"]; MoveTab = "Left"; }; }     # move the focused tab one place left
         { bind = { _args = ["Ctrl Alt l"]; MoveTab = "Right"; }; }    # and right, like the preset Alt i / Alt o
         # split 80/20: a new pane below, then 6 resize steps of 5% of the screen shrink it to ~20%
