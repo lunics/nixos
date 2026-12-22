@@ -1,5 +1,5 @@
 {
-  flake.aspects.file_explorer.homeManager = { pkgs, ... }:{
+  flake.aspects.zoxide.homeManager = { pkgs, ... }:{
     home.packages = with pkgs; [
       zoxide
     ];

@@ -2,7 +2,7 @@
   flake.aspects = { aspects, ... }:{
     minimal-home.includes = with aspects; [
       desktop
-      file_explorer
+      file-explorer
       git
       home
       ssh

@@ -5,7 +5,7 @@
       browser
       desktop
       neovim
-      file_explorer
+      file-explorer
       git
       media
       messaging

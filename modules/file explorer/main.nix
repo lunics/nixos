@@ -1,7 +1,7 @@
 {
   flake.aspects = { aspects, ... }:{
-    file_explorer = {
-      includes = with aspects; [ fzf ];
+    file-explorer = {
+      includes = with aspects; [fzf zoxide yazi];
 
       homeManager = {
         home.sessionVariables.FILE_EXPLORER = "yazi";

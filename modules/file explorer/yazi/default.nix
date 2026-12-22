@@ -1,5 +1,5 @@
 {
-  flake.aspects.file_explorer.homeManager = { pkgs, ... }:{
+  flake.aspects.yazi.homeManager = { pkgs, ... }:{
     _.persistent-home.dirs = [ ".local/state/yazi" ];    # cross-instance state, bookmarks
 
     programs.yazi = {

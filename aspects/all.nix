@@ -43,7 +43,7 @@
       devops
       # editor
       neovim
-      file_explorer
+      file-explorer
       gaming
       git
       media
