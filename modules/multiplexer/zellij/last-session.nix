@@ -1,10 +1,18 @@
 {
-  flake.aspects.zellij.homeManager = { pkgs, ... }:
+  flake.aspects.zellij.homeManager = { config, pkgs, ... }:
   let
     last-session = pkgs.writeShellApplication {
       name = "zellij-last-session";    # attach to the last used session, run by the terminal at startup
       runtimeInputs = [ pkgs.zellij ];
       text = ''
+        # the terminal runs this without a shell: load home.sessionVariables (FZF_DEFAULT_OPTS...)
+        # so the zellij server, and the scripts its binds run, get them too
+        unset __HM_SESS_VARS_SOURCED    # the file returns early when this guard is set
+        set +u
+        # shellcheck source=/dev/null
+        . ${config.home.sessionVariablesPackage}/etc/profile.d/hm-session-vars.sh
+        set -u
+
         last=$(cat "''${XDG_CACHE_HOME:-$HOME/.cache}/zellij/last-session" 2>/dev/null || true)
         sessions=$(zellij list-sessions -s 2>/dev/null || true)    # live and exited (resurrectable) ones
         if [ -n "$last" ] && printf '%s\n' "$sessions" | grep -qxF "$last"; then
