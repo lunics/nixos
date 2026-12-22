@@ -1,5 +1,5 @@
 {
-  flake.aspects.launcher.homeManager = {
+  flake.aspects.wofi.homeManager = {
     programs.wofi = {
       enable   = true;
       settings = {
