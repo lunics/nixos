@@ -1,16 +1,32 @@
 {
-  ## commented out for now: the patched room leaves the binary cache and is rebuilt on each toolchain update
   flake.aspects.zellij.homeManager = { pkgs, lib, ... }:
-  # let
-  #   # room moves down with Ctrl n only, add Ctrl j next to it (Ctrl k already moves up)
-  #   room = pkgs.zellijPlugins.wrapper "room" (pkgs.zellijPlugins.room.unwrapped.overrideAttrs {
-  #     postPatch = ''
-  #       substituteInPlace src/main.rs --replace-fail \
-  #         "BareKey::Char('n') if" "BareKey::Char('j') | BareKey::Char('n') if"
-  #     '';
-  #   });
-  # in
-  {
+  let
+    # fzf over live and resurrectable sessions, an unknown name typed in the query creates it
+    session-fzf = pkgs.writeShellApplication {
+      name = "zellij-session-fzf";
+      runtimeInputs = [pkgs.fzf];
+      text = ''
+        sessions=$(zellij list-sessions -n 2>/dev/null | grep -v "^''${ZELLIJ_SESSION_NAME:-} " || true)
+        status=0
+        result=$(printf '%s\n' "$sessions" | grep -v '^$' | fzf --print-query --reverse \
+          --prompt 'session> ' --header 'enter: switch, unknown name: new session') || status=$?
+        [ "$status" -eq 130 ] && exit 0
+        query=$(printf '%s\n' "$result" | sed -n 1p)
+        choice=$(printf '%s\n' "$result" | sed -n 2p | cut -d' ' -f1)
+        target=''${choice:-$query}
+        [ -n "$target" ] && zellij action switch-session "$target"
+      '';
+    };
+
+    ## commented out for now: the patched room leaves the binary cache and is rebuilt on each toolchain update
+    # # room moves down with Ctrl n only, add Ctrl j next to it (Ctrl k already moves up)
+    # room = pkgs.zellijPlugins.wrapper "room" (pkgs.zellijPlugins.room.unwrapped.overrideAttrs {
+    #   postPatch = ''
+    #     substituteInPlace src/main.rs --replace-fail \
+    #       "BareKey::Char('n') if" "BareKey::Char('j') | BareKey::Char('n') if"
+    #   '';
+    # });
+  in {
     _.persistent-home.dirs = [ ".cache/zellij" ];    # permissions.kdl: plugin permissions granted at the prompt
 
     # rename a default "Tab #N" to "tab-N" when a zsh shell starts in it, manual names are kept
@@ -53,13 +69,13 @@
                 };
               };
             }
-            # built-in session switcher, same options as the preset Ctrl o w
+            # fzf session switcher in a floating pane
             { bind = {
                 _args = ["Alt s"];
-                LaunchOrFocusPlugin = {
-                  _args = ["session-manager"];
+                Run = {
+                  _args = [(lib.getExe session-fzf)];
                   floating = true;
-                  move_to_focused_tab = true;
+                  close_on_exit = true;
                 };
               };
             }
