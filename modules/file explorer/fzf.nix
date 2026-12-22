@@ -17,7 +17,6 @@
 
       # defaultCommand = "fd --type f";
       # defaultOptions = [ "--layout reverse" "--height 40%" "--border" ];
-      # enableZshIntegration = true;
       # tmux.shellIntegrationOptions = [ "-d 40%" ];
       # colors = ''
       # {
@@ -28,11 +27,11 @@
       # }
       # '';
       #
-      # # fileWidgetCommand
-      # # fileWidgetOptions
-      # # changeDirWidgetCommand
-      # # changeDirWidgetOptions
-      # # historyWidgetOptions
+      # fileWidgetCommand
+      # fileWidgetOptions
+      # changeDirWidgetCommand
+      # changeDirWidgetOptions
+      # historyWidgetOptions
     };
   };
 }
