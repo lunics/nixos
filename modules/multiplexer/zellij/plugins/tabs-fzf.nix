@@ -11,7 +11,7 @@
           '.[] | select(.id == $id and (.is_plugin | not)) | .tab_name' || true)
         tabs=$(zellij action query-tab-names 2>/dev/null | grep -vxF "$current" || true)
         status=0
-        result=$(printf '%s\n' "$tabs" | grep -v '^$' | fzf --print-query) || status=$?
+        result=$(printf '%s\n' "$tabs" | grep -v '^$' | fzf --print-query --color 'border:#ffffff') || status=$?    # white border over the global fzf look
         [ "$status" -eq 130 ] && exit 0
         query=$(printf '%s\n' "$result" | sed -n 1p)
         choice=$(printf '%s\n' "$result" | sed -n 2p)
