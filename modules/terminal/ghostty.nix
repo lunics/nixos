@@ -54,7 +54,8 @@
         clipboard-paste-protection     = true
         clipboard-trim-trailing-spaces = true
         copy-on-select                 = true
-        initial-command                = restore_tmux
+        # previously restore_tmux
+        initial-command                = zellij-last-session
         working-directory              = home
         auto-update                    = off
         link-url                       = true
