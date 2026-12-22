@@ -1,5 +1,7 @@
 {
   flake.aspects.zellij.homeManager = {
+    programs.zellij.settings.keybinds.unbind = "Ctrl q";    # preset Quit, clashes with Ctrl q in neovim
+
     programs.zellij.settings.keybinds.shared_except = {    # same block as the preset Alt binds, or the preset wins
       _args = ["locked"];
       _children = [
