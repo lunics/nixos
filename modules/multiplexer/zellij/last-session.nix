@@ -16,11 +16,11 @@
         last=$(cat "''${XDG_CACHE_HOME:-$HOME/.cache}/zellij/last-session" 2>/dev/null || true)
         sessions=$(zellij list-sessions -s 2>/dev/null || true)    # live and exited (resurrectable) ones
         if [ -n "$last" ] && printf '%s\n' "$sessions" | grep -qxF "$last"; then
-          exec zellij attach "$last"
+          exec zellij attach --force-run-commands "$last"    # a resurrected session runs its apps at once
         fi
         newest=$(printf '%s\n' "$sessions" | grep -v '^$' | tail -n 1 || true)    # ascending creation order
         if [ -n "$newest" ]; then
-          exec zellij attach "$newest"
+          exec zellij attach --force-run-commands "$newest"
         fi
         exec zellij
       '';
