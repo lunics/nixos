@@ -26,6 +26,7 @@
           _children = [
             ## placeholder bind, replace with real keybinds
             { bind = { _args = ["Alt n"]; NewTab = {}; }; }
+            { bind = { _args = ["Alt Space"]; ToggleTab = {}; }; }    # back to the previously focused tab
             # fuzzy tab switcher, replaces the preset Alt k focus up (Alt Up still does it)
             { bind = {
                 _args = ["Alt k"];
