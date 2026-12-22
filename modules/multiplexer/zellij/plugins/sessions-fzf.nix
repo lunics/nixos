@@ -8,7 +8,7 @@
       text = ''
         sessions=$(zellij list-sessions -s 2>/dev/null | grep -vxF "''${ZELLIJ_SESSION_NAME:-}" || true)
         status=0
-        result=$(printf '%s\n' "$sessions" | grep -v '^$' | fzf --print-query --reverse --border rounded --prompt '> ' --color 'bg+:-1,gutter:-1,fg+:#00ff41,hl+:#00ff41,pointer:#00ff41' --gutter ' ') || status=$?
+        result=$(printf '%s\n' "$sessions" | grep -v '^$' | fzf --print-query) || status=$?
         [ "$status" -eq 130 ] && exit 0
         query=$(printf '%s\n' "$result" | sed -n 1p)
         choice=$(printf '%s\n' "$result" | sed -n 2p)
