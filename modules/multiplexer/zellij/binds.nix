@@ -19,6 +19,16 @@
         # move the border between stacked panes, whichever of the two is focused
         { bind = { _args = ["Ctrl Alt j"]; Resize = "Increase Down"; }; }    # border down
         { bind = { _args = ["Ctrl Alt k"]; Resize = "Increase Up"; }; }      # border up
+        # swap the top and bottom panes, sizes stay in place, replaces the preset Alt j focus down (Alt Down still does it)
+        { bind = {
+            _args = ["Alt j"];
+            _children = [
+              { MoveFocus = "Up"; }      # start from the top pane, whichever was focused
+              { MovePane = "Down"; }     # swaps it with the one below, the focus follows it
+              { MoveFocus = "Up"; }      # back to the top pane
+            ];
+          };
+        }
         # fzf tab switcher (plugins/tabs-fzf.nix), replaces the preset Alt k focus up (Alt Up still does it)
         { bind = {
             _args = ["Alt k"];
