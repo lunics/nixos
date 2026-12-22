@@ -1,5 +1,5 @@
 {
-  flake.aspects.file_explorer.homeManager = {
+  flake.aspects.file_explorer.homeManager = { lib, ... }: {
     # look of every fzf through FZF_DEFAULT_OPTS, options given by an application still win over it
     programs.fzf = {
       enable                = true;     # needed for FZF_DEFAULT_OPTS, only the look is set here
@@ -7,7 +7,7 @@
       enableBashIntegration = false;
       enableFishIntegration = false;
       defaultOptions = ["--reverse" "--border rounded" "--prompt '> '" "--gutter ' '" "--no-scrollbar"];
-      colors = {
+      colors = lib.mapAttrs (_: lib.mkForce) {    # win over the stylix fzf target, it keeps the other colors
         "bg+"   = "-1";         # no background on the selected line
         gutter  = "-1";
         "fg+"   = "#00ff41";    # matrix green selected line
