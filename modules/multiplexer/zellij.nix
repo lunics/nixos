@@ -16,18 +16,28 @@
 
     programs.zellij = {
       enable = true;
-      plugins = with pkgs.zellijPlugins; [ zjstatus ];
+      plugins = with pkgs.zellijPlugins; [zjstatus room];
 
       settings = {
         show_startup_tips = false;
 
-        ## placeholder bind, replace with real keybinds
-        keybinds.shared_except = {    # same block as the preset Alt n, or NewPane wins
+        keybinds.shared_except = {    # same block as the preset Alt binds, or the preset wins
           _args = ["locked"];
-          bind = {
-            _args = ["Alt n"];
-            NewTab = {};
-          };
+          _children = [
+            ## placeholder bind, replace with real keybinds
+            { bind = { _args = ["Alt n"]; NewTab = {}; }; }
+            # fuzzy tab switcher, replaces the preset Alt k focus up (Alt Up still does it)
+            { bind = {
+                _args = ["Alt k"];
+                LaunchOrFocusPlugin = {
+                  _args = ["room"];
+                  floating = true;
+                  ignore_case = true;
+                  quick_jump  = true;    # a digit jumps to that tab instead of filtering
+                };
+              };
+            }
+          ];
         };
       };
 
