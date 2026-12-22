@@ -1,5 +1,5 @@
 {
-  flake.aspects.launcher.homeManager = { pkgs, ... }:{
+  flake.aspects.ulauncher.homeManager = { pkgs, ... }:{
     home.packages = with pkgs; [ 
       ulauncher
       wmctrl        # ulauncher dep for mouse mgmt
