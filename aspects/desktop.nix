@@ -20,7 +20,6 @@
       # caelestia
 
       hyprlock
-      launcher
       hypridle
       # desktop_manager
     ];
