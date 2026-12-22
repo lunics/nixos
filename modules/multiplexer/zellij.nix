@@ -49,6 +49,16 @@
                 };
               };
             }
+            # built-in session switcher, same options as the preset Ctrl o w
+            { bind = {
+                _args = ["Alt s"];
+                LaunchOrFocusPlugin = {
+                  _args = ["session-manager"];
+                  floating = true;
+                  move_to_focused_tab = true;
+                };
+              };
+            }
           ];
         };
       };
