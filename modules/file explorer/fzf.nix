@@ -1,5 +1,7 @@
 {
-  flake.aspects.file_explorer.homeManager = { lib, ... }: {
+  flake.aspects.fzf.homeManager = { lib, ... }: {
+    key = "aspects/fzf";    # make the key static so the module system dedups this aspect when included by several others
+
     # look of every fzf through FZF_DEFAULT_OPTS, options given by an application still win over it
     programs.fzf = {
       enable                = true;     # needed for FZF_DEFAULT_OPTS, only the look is set here
