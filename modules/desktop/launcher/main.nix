@@ -1,5 +1,5 @@
 {
   flake.aspects = { aspects, ... }:{
-    launcher.includes = with aspects; [wofi];
+    launcher.includes = with aspects; [wofi onagre];
   };
 }
