@@ -32,6 +32,10 @@
       settings = {
         show_startup_tips = false;
 
+        # sessions are saved to ~/.cache/zellij (persisted) every 60s, keep the pane text too
+        serialize_pane_viewport       = true;
+        scrollback_lines_to_serialize = 1000;    # 0 would dump the whole 10000-line scroll buffer of every pane
+
         keybinds.shared_except = {    # same block as the preset Alt binds, or the preset wins
           _args = ["locked"];
           _children = [
