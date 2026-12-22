@@ -6,13 +6,14 @@
       enableZshIntegration  = false;    # no Ctrl r / Ctrl t / Alt c widgets
       enableBashIntegration = false;
       enableFishIntegration = false;
-      defaultOptions = ["--reverse" "--border rounded" "--prompt '> '" "--gutter ' '" "--no-scrollbar"];
+      defaultOptions = ["--reverse" "--border rounded" "--prompt '> '" "--gutter ' '" "--no-scrollbar" "--pointer ''"];
       colors = lib.mapAttrs (_: lib.mkForce) {    # win over the stylix fzf target, it keeps the other colors
-        "bg+"   = "-1";         # no background on the selected line
-        gutter  = "-1";
-        "fg+"   = "#00ff41";    # matrix green selected line
-        "hl+"   = "#00ff41";
-        pointer = "#00ff41";
+        bg          = "-1";         # transparent popup, the terminal background shows through
+        "bg+"       = "-1";         # no background on the current line
+        selected-bg = "-1";         # nor on the lines marked in multi-select
+        gutter      = "-1";
+        "fg+"       = "#00ff41";    # matrix green current line, the only marker since the pointer is empty
+        "hl+"       = "#00ff41";
       };
 
       # defaultCommand = "fd --type f";
