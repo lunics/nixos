@@ -26,12 +26,6 @@
       dirHashes = {
         dl = "${config._.home}/downloads";
       };
-    }; 
-
-    home.file = {
-      ".local/functions/zsh" = {
-        source     = ./functions;
-        recursive  = true; };
     };
   };
 }
