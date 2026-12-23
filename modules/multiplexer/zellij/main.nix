@@ -12,6 +12,7 @@
 
           settings = {
             show_startup_tips = false;
+            pane_frames       = false;    # no frame nor title over the panes, a line still splits two panes
 
             # sessions are saved to ~/.cache/zellij (persisted) every 60s, keep the pane text too
             serialize_pane_viewport       = true;
