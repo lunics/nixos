@@ -1,12 +1,12 @@
 {
-  flake.aspects.editor.homeManager = { config, pkgs, ... }:{
+  flake.aspects.joplin.homeManager = { config, pkgs, ... }:{
     _.persistent-home.dirs = [
       ".config/joplin"    # joplin-cli notes database
       ".config/joplin-desktop"
     ];
 
     programs.joplin-desktop = {
-      enable  = false;
+      enable  = true;
       package = pkgs.joplin-desktop;
       general.editor = config._.editor;
       sync = {
