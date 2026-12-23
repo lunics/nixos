@@ -63,7 +63,11 @@
             Run = {
               _args = ["zellij-tab-rename"];    # installed by plugins/tab-rename.nix, found on PATH
               floating = true;
-              borderless = true;    # no zellij frame nor title, fzf draws its own border
+              borderless = true;        # no zellij frame, title nor PIN
+              width  = "40%";
+              height = "3";             # fzf border around one input line, a bare number is ignored
+              x      = "30%";
+              y      = "40%";
               close_on_exit = true;
             };
           };
@@ -74,7 +78,11 @@
             Run = {
               _args = ["zellij-session-rename"];    # installed by plugins/session-rename.nix, found on PATH
               floating = true;
-              borderless = true;    # no zellij frame nor title, fzf draws its own border
+              borderless = true;            # no zellij frame, title nor PIN
+              width  = "40%";
+              height = "3";                 # fzf border around one input line, a bare number is ignored
+              x      = "30%";
+              y      = "40%";
               close_on_exit = true;
             };
           };

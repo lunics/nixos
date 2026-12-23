@@ -9,10 +9,11 @@
         # the floating pane of this script sits in the current tab
         current=$(zellij action list-panes -j -t 2>/dev/null | jq -r --argjson id "''${ZELLIJ_PANE_ID:--1}" \
           '.[] | select(.id == $id and (.is_plugin | not)) | .tab_name' || true)
+        # fzf as a boxed input line: the current name is the grey ghost text, typing replaces it
         status=0
-        # no list, only the query prefilled with the current name: Enter prints it
-        name=$(fzf --print-query --query "$current" < /dev/null | sed -n 1p) || status=$?
-        [ "$status" -eq 130 ] && exit 0
+        name=$(fzf --print-query --ghost "$current" --prompt "> " --border rounded --info hidden --no-separator \
+          --pointer "" --no-scrollbar --color "border:#ffffff,prompt:#00ff41" < /dev/null | sed -n 1p) || status=$?
+        [ "$status" -eq 130 ] && exit 0    # Esc, no match (1) still prints the typed line
         [ -n "$name" ] && [ "$name" != "$current" ] && zellij action rename-tab "$name"
         exit 0
       '';

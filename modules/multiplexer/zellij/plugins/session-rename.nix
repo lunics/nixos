@@ -7,10 +7,11 @@
       runtimeInputs = [pkgs.fzf];
       text = ''
         current=''${ZELLIJ_SESSION_NAME:-}    # a new pane gets the current name, even after a rename
+        # fzf as a boxed input line: the current name is the grey ghost text, typing replaces it
         status=0
-        # no list, only the query prefilled with the current name: Enter prints it
-        name=$(fzf --print-query --query "$current" < /dev/null | sed -n 1p) || status=$?
-        [ "$status" -eq 130 ] && exit 0
+        name=$(fzf --print-query --ghost "$current" --prompt "> " --border rounded --info hidden --no-separator \
+          --pointer "" --no-scrollbar --color "border:#ffffff,prompt:#00ff41" < /dev/null | sed -n 1p) || status=$?
+        [ "$status" -eq 130 ] && exit 0    # Esc, no match (1) still prints the typed line
         [ -n "$name" ] && [ "$name" != "$current" ] && zellij action rename-session "$name"
         exit 0
       '';
