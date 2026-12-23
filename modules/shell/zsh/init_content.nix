@@ -8,8 +8,6 @@
       for file in $HOME/.local/functions/zsh/*; do
         source $file
       done
-
-      ${builtins.readFile ./bindkeys.zsh}
     '';
   };
 }
