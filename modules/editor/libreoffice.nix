@@ -1,11 +1,9 @@
 {
-  flake.aspects.editor.homeManager = { config, lib, pkgs, ... }:{
-    config = lib.mkIf config._.libreoffice {
-      _.persistent-home.dirs = [ ".config/libreoffice" ];
+  flake.aspects.libreoffice.homeManager = { config, lib, pkgs, ... }:{
+    _.persistent-home.dirs = [ ".config/libreoffice" ];
 
-      home.packages = with pkgs; [
-        libreoffice
-      ];
-    };
+    home.packages = with pkgs; [
+      libreoffice
+    ];
   };
 }
