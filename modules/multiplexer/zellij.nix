@@ -1,12 +1,58 @@
 {
-  flake.aspects.zellij.homeManager = {
+  flake.aspects.zellij.homeManager = { pkgs, lib, ... }: {
+    _.persistent-home.dirs = [ ".cache/zellij" ];    # permissions.kdl: plugin permissions granted at the prompt
+
+    # rename a default "Tab #N" to "tab-N" when a zsh shell starts in it, manual names are kept
+    programs.zsh.initContent = ''
+      if [[ -n "$ZELLIJ" && -n "$ZELLIJ_PANE_ID" ]]; then
+        () {
+          local tab
+          tab=$(zellij action list-panes -j -t 2>/dev/null | ${lib.getExe pkgs.jq} -r --argjson id "$ZELLIJ_PANE_ID" \
+            '.[] | select(.id == $id and (.is_plugin | not)) | select(.tab_name | test("^Tab #[0-9]+$")) | "\(.tab_id) tab-\(.tab_name | ltrimstr("Tab #"))"')
+          [[ -n $tab ]] && zellij action rename-tab-by-id ''${=tab}
+        }
+      fi
+    '';
+
     programs.zellij = {
-      enable = false;
-      # attachExistingSession = true;       
+      enable = true;
+      plugins = with pkgs.zellijPlugins; [ zjstatus ];
+
+      settings = {
+        show_startup_tips = false;
+
+        ## placeholder bind, replace with real keybinds
+        keybinds.shared_except = {    # same block as the preset Alt n, or NewPane wins
+          _args = ["locked"];
+          bind = {
+            _args = ["Alt n"];
+            NewTab = {};
+          };
+        };
+      };
+
+      # tab titles only: white, the focused one in matrix green
+      layouts.default = ''
+        layout {
+          default_tab_template {
+            pane size=1 borderless=true {
+              plugin location="zjstatus" {
+                format_left  "{tabs}"
+                format_space ""
+                tab_normal   "#[fg=#ffffff] {name} "
+                tab_active   "#[fg=#00ff41,bold] {name} "
+              }
+            }
+            children
+          }
+        }
+      '';
+      attachExistingSession = true;
         # attach to the default session after being autostarted if a Zellij session already exists
         # requires shell integration to be enabled to have effect.
+      exitShellOnExit = false;    # leaving zellij falls back to the parent shell
 
-      enableZshIntegration  = true;
+      enableZshIntegration = false;
 
       # settings = {
       #   on_force_close "quit"
