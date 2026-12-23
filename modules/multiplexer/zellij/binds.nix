@@ -6,17 +6,28 @@
         ## placeholder bind, replace with real keybinds
         { bind = { _args = ["Alt n"]; NewTab = {}; }; }
         { bind = { _args = ["Alt Space"]; ToggleTab = {}; }; }    # back to the previously focused tab
-        # fuzzy tab switcher (plugins/room.nix), replaces the preset Alt k focus up (Alt Up still does it)
+        # fzf tab switcher (plugins/tabs-fzf.nix), replaces the preset Alt k focus up (Alt Up still does it)
         { bind = {
             _args = ["Alt k"];
-            LaunchOrFocusPlugin = {
-              _args = ["room"];
+            Run = {
+              _args = ["zellij-tabs-fzf"];    # installed by plugins/tabs-fzf.nix, found on PATH
               floating = true;
-              ignore_case = true;
-              quick_jump  = true;    # a digit jumps to that tab instead of filtering
+              borderless = true;    # no zellij frame nor title, fzf draws its own border
+              close_on_exit = true;
             };
           };
         }
+        ## room is disabled (plugins/_room.nix), restore this bind in place of the one above to use it again
+        # { bind = {
+        #     _args = ["Alt k"];
+        #     LaunchOrFocusPlugin = {
+        #       _args = ["room"];
+        #       floating = true;
+        #       ignore_case = true;
+        #       quick_jump  = true;    # a digit jumps to that tab instead of filtering
+        #     };
+        #   };
+        # }
         # fzf session switcher (plugins/sessions-fzf.nix) in a floating pane
         { bind = {
             _args = ["Alt s"];
