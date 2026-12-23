@@ -11,23 +11,6 @@
   #   });
   # in
   {
-    programs.zellij = {
-      plugins = with pkgs.zellijPlugins; [room];
-
-      # appended to the shared_except "locked" binds of main.nix, _args stays there or it is concatenated twice
-      settings.keybinds.shared_except._children = [
-        # fuzzy tab switcher, replaces the preset Alt k focus up (Alt Up still does it)
-        { bind = {
-            _args = ["Alt k"];
-            LaunchOrFocusPlugin = {
-              _args = ["room"];
-              floating = true;
-              ignore_case = true;
-              quick_jump  = true;    # a digit jumps to that tab instead of filtering
-            };
-          };
-        }
-      ];
-    };
+    programs.zellij.plugins = with pkgs.zellijPlugins; [room];    # opened by the Alt k bind of binds.nix
   };
 }

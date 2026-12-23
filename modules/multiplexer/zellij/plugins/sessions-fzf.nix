@@ -1,9 +1,9 @@
 {
-  flake.aspects.zellij.homeManager = { pkgs, lib, ... }:
+  flake.aspects.zellij.homeManager = { pkgs, ... }:
   let
     # fzf over live and resurrectable sessions, an unknown name typed in the query creates it
-    session-fzf = pkgs.writeShellApplication {
-      name = "zellij-session-fzf";
+    sessions-fzf = pkgs.writeShellApplication {
+      name = "zellij-sessions-fzf";
       runtimeInputs = [pkgs.fzf];
       text = ''
         sessions=$(zellij list-sessions -s 2>/dev/null | grep -vxF "''${ZELLIJ_SESSION_NAME:-}" || true)
@@ -17,21 +17,6 @@
       '';
     };
   in {
-    # appended to the shared_except "locked" binds of main.nix, _args stays there or it is concatenated twice
-    programs.zellij.settings.keybinds.shared_except = {
-      _children = [
-        # fzf session switcher in a floating pane
-        { bind = {
-            _args = ["Alt s"];
-            Run = {
-              _args = [(lib.getExe session-fzf)];
-              floating = true;
-              borderless = true;    # no zellij frame nor title, fzf draws its own border
-              close_on_exit = true;
-            };
-          };
-        }
-      ];
-    };
+    home.packages = [sessions-fzf];    # run by the Alt s bind of binds.nix
   };
 }
