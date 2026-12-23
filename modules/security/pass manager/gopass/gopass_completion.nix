@@ -1,7 +1,7 @@
 {
   flake.aspects.pass_manager.homeManager = { config, lib, ... }:{
     config = lib.mkIf (config._.pass_manager == "gopass") {
-      programs.zsh.initContent = ''
+      programs.zsh.siteFunctions._gopass = ''
         #compdef gopass
 
         _gopass () {
@@ -345,7 +345,9 @@
             _describe -t folders "folders" folders -qS /
         }
 
-        compdef _gopass gopass
+        # autoloaded by compinit from the #compdef tag above, so the file body
+        # has to call the function it defines on the first completion
+        _gopass "$@"
       '';
     };
   };
