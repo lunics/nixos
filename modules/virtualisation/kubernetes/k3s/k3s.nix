@@ -1,7 +1,8 @@
 {
   flake.aspects = { aspects, ... }:{
     k3s = {
-      includes = with aspects; [kube];
+      includes = with aspects; [ kube ];
+
       nixos = { config, lib, pkgs, ... }:
       let
         server = config.services.k3s.role == "server";
