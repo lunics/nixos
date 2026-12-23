@@ -7,7 +7,7 @@
     require('neoscroll').setup {
       mappings = {                     -- Keys to be mapped to their corresponding default scrolling animation
         '<C-u>', '<C-d>',
-        '<C-b>', '<C-f>',
+        '<C-b>',                       -- <C-f> left to fzflua.files (fzf-lua.nix)
         '<C-y>', '<C-e>',
         'zt', 'zz', 'zb',
       },
