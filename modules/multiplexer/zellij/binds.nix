@@ -8,6 +8,14 @@
         { bind = { _args = ["Alt Space"]; ToggleTab = {}; }; }    # back to the previously focused tab
         { bind = { _args = ["Ctrl Alt h"]; MoveTab = "Left"; }; }     # move the focused tab one place left
         { bind = { _args = ["Ctrl Alt l"]; MoveTab = "Right"; }; }    # and right, like the preset Alt i / Alt o
+        # split 80/20: a new pane below, then 6 resize steps of 5% of the screen shrink it to ~20%
+        { bind = {
+            _args = ["Alt z"];
+            _children = [{ NewPane = "Down"; }]
+              ++ builtins.genList (_: { Resize = "Decrease Up"; }) 6
+              ++ [{ MoveFocus = "Up"; }];    # back to the top pane
+          };
+        }
         # fzf tab switcher (plugins/tabs-fzf.nix), replaces the preset Alt k focus up (Alt Up still does it)
         { bind = {
             _args = ["Alt k"];
