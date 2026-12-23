@@ -6,13 +6,12 @@
       name = "zellij-session-fzf";
       runtimeInputs = [pkgs.fzf];
       text = ''
-        sessions=$(zellij list-sessions -n 2>/dev/null | grep -v "^''${ZELLIJ_SESSION_NAME:-} " || true)
+        sessions=$(zellij list-sessions -s 2>/dev/null | grep -vxF "''${ZELLIJ_SESSION_NAME:-}" || true)
         status=0
-        result=$(printf '%s\n' "$sessions" | grep -v '^$' | fzf --print-query --reverse \
-          --prompt 'session> ' --header 'enter: switch, unknown name: new session') || status=$?
+        result=$(printf '%s\n' "$sessions" | grep -v '^$' | fzf --print-query --reverse --border rounded --prompt '> ' --color 'bg+:-1,gutter:-1') || status=$?
         [ "$status" -eq 130 ] && exit 0
         query=$(printf '%s\n' "$result" | sed -n 1p)
-        choice=$(printf '%s\n' "$result" | sed -n 2p | cut -d' ' -f1)
+        choice=$(printf '%s\n' "$result" | sed -n 2p)
         target=''${choice:-$query}
         [ -n "$target" ] && zellij action switch-session "$target"
       '';
@@ -27,6 +26,7 @@
             Run = {
               _args = [(lib.getExe session-fzf)];
               floating = true;
+              borderless = true;    # no zellij frame nor title, fzf draws its own border
               close_on_exit = true;
             };
           };
