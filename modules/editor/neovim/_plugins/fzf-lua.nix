@@ -1,7 +1,34 @@
-{
+{ lib, pkgs, ... }:
+let
+  # files hidden from fzflua.files, as rg globs, case insensitive
+  ignored-dirs = [                  # matched at any depth
+    ".git" ".Trash-*" "node_modules" "__pycache__" ".direnv" ".venv" "venv"
+  ];
+  ignored-home-dirs = [             # anchored to ~, the cwd of fzflua.files
+    ".cache" ".local/share/Trash" ".local/share/Steam" ".local/share/containers"
+    ".local/share/flatpak" ".local/state" ".mozilla" ".npm" ".cargo" ".rustup"
+    "go" ".var" ".steam" ".wine" ".nix-defexpr" ".nix-profile" "snap"
+  ];
+  ignored-exts = [                  # binaries and files neovim can't edit
+    "exe" "dll" "so" "a" "o" "obj" "class" "jar" "pyc" "bin" "iso" "img" "qcow2"
+    "deb" "rpm" "apk" "zip" "tar" "gz" "tgz" "bz2" "xz" "zst" "7z" "rar"
+    "png" "jpg" "jpeg" "gif" "webp" "bmp" "ico" "tiff" "heic" "avif" "psd" "xcf"
+    "mp3" "flac" "wav" "ogg" "opus" "m4a" "aac" "mp4" "mkv" "webm" "avi" "mov"
+    "pdf" "doc" "docx" "xls" "xlsx" "ppt" "pptx" "odt" "ods" "odp" "epub"
+    "ttf" "otf" "woff" "woff2" "sqlite" "sqlite3" "db" "age" "gpg" "kdbx"
+  ];
+  globs = map (d: "-g '!${d}'") ignored-dirs
+    ++ map (d: "-g '!/${d}'") ignored-home-dirs     # a leading / anchors the glob to the cwd
+    ++ map (e: "-g '!*.${e}'") ignored-exts;
+  files-cmd = lib.concatStringsSep " " (
+    ["rg" "--files" "--hidden" "--color=never" "--no-messages" "--glob-case-insensitive"] ++ globs
+  );
+in {
   # https://github.com/ibhagwan/fzf-lua/
   # https://github.com/ibhagwan/fzf-lua/blob/main/OPTIONS.md
   # https://github.com/kazhala/dotfiles/blob/master/.config/nvim/lua/kaz/plugins/fzf-lua.lua
+
+  extraPackages = [ pkgs.ripgrep ];  # files-cmd runs rg, fzf-lua would fall back to find without it
 
   ## require plugin nvim-web-devicons
   # Optional dependencies
@@ -29,6 +56,7 @@
     require('fzf-lua').setup {
       files = {
         cwd           = "~/",
+        cmd           = [[${files-cmd}]],    -- rg without the ignored dirs and extensions of the let block
         resume        = false,      -- true = from where you left off
         previewer     = "bat",      -- builtin, bat, false
         prompt        = " ",
