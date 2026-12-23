@@ -13,9 +13,9 @@
 
       home.packages = with pkgs; [
         jack2
-        qjackctl
-        cabal-install 
-        supercollider
+        (pw-jack-wrap qjackctl ["qjackctl"])
+        cabal-install
+        (pw-jack-wrap supercollider ["scide" "sclang" "scsynth"])    # sclang starts scsynth, both need the pipewire jack
         supercolliderPlugins.sc3-plugins
         ghc
       ];
