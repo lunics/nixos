@@ -5,12 +5,5 @@
   in {
     programs.zsh.initContent = lib.mkOrder 1190 functions;
     programs.bash.initExtra  = functions;
-
-    home.file = {
-      ".local/functions" = {
-        source    = ./files;
-        recursive = true;
-      };
-    };
   };
 }
