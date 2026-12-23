@@ -46,6 +46,9 @@
         package = pkgs.bibata-cursors;
         size    = 15;
       };
+
+      ## re-enable once stylix sets river-classic instead of the renamed wayland.windowManager.river
+      targets.river.enable = false;    # river is unused, its target only raises the rename warning
     };
   };
 }
