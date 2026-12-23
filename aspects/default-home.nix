@@ -24,7 +24,6 @@
       secrets
       shell
       task_manager
-      terminal
       services
       xdg
       bluetooth

@@ -61,7 +61,6 @@
       pass_manager
       shell
       task_manager
-      terminal
       torrent
       # services
       xdg

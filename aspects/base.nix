@@ -20,6 +20,7 @@
       location
       ntp
       programs
+      main
       polkit
       sshd
       sudo

@@ -10,7 +10,6 @@
       packages
       shell
       task_manager
-      terminal
       services
       xdg
     ];
