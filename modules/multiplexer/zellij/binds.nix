@@ -4,6 +4,7 @@
       "Ctrl q"    # preset Quit, clashes with Ctrl q in neovim
       "Ctrl g"    # preset lock mode toggle (in and out), clashes with lazygit launched from zsh
       "Ctrl n"    # preset resize mode toggle (in and out), clashes with navi launched from zsh
+      "Ctrl p"    # preset pane mode toggle (in and out), clashes with insert completion in neovim
     ];
 
     programs.zellij.settings.keybinds.shared_except = {    # same block as the preset Alt binds, or the preset wins
