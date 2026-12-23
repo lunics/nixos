@@ -64,6 +64,17 @@
             };
           };
         }
+        # rename the current session in a visible prompt (plugins/session-rename.nix)
+        { bind = {
+            _args = ["Alt R" "Alt Shift r"];    # legacy and kitty keyboard protocol spellings of Alt Shift r
+            Run = {
+              _args = ["zellij-session-rename"];    # installed by plugins/session-rename.nix, found on PATH
+              floating = true;
+              borderless = true;    # no zellij frame nor title, fzf draws its own border
+              close_on_exit = true;
+            };
+          };
+        }
         # fzf session switcher (plugins/sessions-fzf.nix) in a floating pane
         { bind = {
             _args = ["Alt s"];
