@@ -51,6 +51,17 @@
         #     };
         #   };
         # }
+        # rename the current tab in a visible prompt (plugins/tab-rename.nix)
+        { bind = {
+            _args = ["Alt r"];
+            Run = {
+              _args = ["zellij-tab-rename"];    # installed by plugins/tab-rename.nix, found on PATH
+              floating = true;
+              borderless = true;    # no zellij frame nor title, fzf draws its own border
+              close_on_exit = true;
+            };
+          };
+        }
         # fzf session switcher (plugins/sessions-fzf.nix) in a floating pane
         { bind = {
             _args = ["Alt s"];
