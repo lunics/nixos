@@ -33,6 +33,12 @@
                 }
                 children
               }
+              // a lone floating pane without its own size (Alt f) takes 70% x 70%, twice the default area
+              swap_floating_layout "enlarged" {
+                floating_panes max_panes=1 {
+                  pane x="15%" y="15%" width="70%" height="70%"
+                }
+              }
             }
           '';
           attachExistingSession = true;
