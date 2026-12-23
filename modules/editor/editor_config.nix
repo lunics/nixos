@@ -1,7 +1,7 @@
 {
-  flake.aspects.editor.homeManager = {
+  flake.aspects.editorconfig.homeManager = {
     editorconfig = {               # https://editorconfig.org/
-      enable   = false;
+      enable   = true;
       settings = {
         "*" = {
           charset                  = "utf-8";
