@@ -27,7 +27,8 @@ bindkey '^S' _run_switch            # ctrl s = switch + fzf
 zle -N _run_taskfile
 bindkey '^T' _run_taskfile          # ctrl t = taskfile + fzf
 
-bindkey -s "^W" "exit\n"
+## ctrl w freed for backward-kill-word, rebind exit elsewhere if needed
+# bindkey -s "^W" "exit\n"
 
 zle -N _run_zoxide
 bindkey "^Z" _run_zoxide            # ctrl z = zoxide + fzf
@@ -37,6 +38,7 @@ bindkey "^[[1;5C" forward-word
 
 bindkey "^H"   backward-kill-word     # ctrl backspace = delete word before (respecting WORDCHARS)
 bindkey "^[^?" backward-kill-word     # alt  backspace
+bindkey "^W"   backward-kill-word     # ctrl w
 
 # zle -N _bypass_wordchars
 # bindkey "" _bypass_wordchars      # ctrl shift backspace = delete word before (ignoring WORDCHARS)
