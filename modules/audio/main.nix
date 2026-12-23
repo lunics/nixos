@@ -11,8 +11,10 @@
         pulse.enable       = true;
         alsa.enable        = true;
         alsa.support32Bit  = true;
-        jack.enable        = true;
       };
+
+      # jack.enable is deprecated (global LD_LIBRARY_PATH), jack apps run through pw-jack instead
+      environment.systemPackages = [config.services.pipewire.package.jack];
     };
   };
 }
