@@ -3,7 +3,7 @@
     options._ = {
       editor = mkOption {
         type    = types.str;
-        default = "nvim";
+        default = "";    # set by the aspect of the editor in use, "nvim" by nixvim
       };
     };
   };
