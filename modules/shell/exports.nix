@@ -1,8 +1,8 @@
 {
   flake.aspects.exports.homeManager = { config, ... }:{ 
-    # home.sessionVariables = rec {
-    programs.zsh.sessionVariables = rec {
+    home.sessionVariables = rec {
       EDITOR          = config._.editor;
+      VISUAL          = config._.editor;   # read before EDITOR by git, sudoedit, crontab, less
       MANPAGER        = "nvim +Man!";
       READER          = "zathura";
       CONFIG          = config._.dot_config;
