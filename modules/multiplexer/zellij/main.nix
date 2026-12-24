@@ -26,9 +26,17 @@
                 pane size=1 borderless=true {
                   plugin location="zjstatus" {
                     format_left  "{tabs}"
+                    format_right "{mode}"
                     format_space ""
                     tab_normal   "#[fg=#ffffff] {name} "
                     tab_active   "#[fg=#00ff41,bold] {name} "
+
+                    // the mode shows only while scrolling (Alt s) or searching, the others fall back to normal
+                    mode_normal          ""
+                    mode_scroll          "#[fg=#00ff41,bold] SCROLL "
+                    mode_enter_search    "#[fg=#00ff41,bold] SEARCH "
+                    mode_search          "#[fg=#00ff41,bold] SEARCH "
+                    mode_default_to_mode "normal"
                   }
                 }
                 children
