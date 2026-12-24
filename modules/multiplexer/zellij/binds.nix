@@ -5,6 +5,14 @@
       "Ctrl g"    # preset lock mode toggle (in and out), clashes with lazygit launched from zsh
       "Ctrl n"    # preset resize mode toggle (in and out), clashes with navi launched from zsh
       "Ctrl p"    # preset pane mode toggle (in and out), clashes with insert completion in neovim
+      # the other preset Ctrl keys, all to the programs (passage/gopass Ctrl p, shells...); the Alt binds replace them
+      "Ctrl s"    # scroll mode toggle
+      "Ctrl o"    # session mode toggle
+      "Ctrl t"    # tab mode toggle
+      "Ctrl h"    # move mode toggle
+      "Ctrl b"    # tmux mode toggle, and page up in scroll mode
+      "Ctrl f"    # page down in scroll mode
+      "Ctrl c"    # leaves the scroll, search and rename modes
     ];
 
     programs.zellij.settings.keybinds.shared_except = {    # same block as the preset Alt binds, or the preset wins
