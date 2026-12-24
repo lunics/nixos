@@ -1,0 +1,333 @@
+-- runeword-filetree: a panel on the left that shows the working directory as
+-- a tree, rewritten after the filetree of github.com/Runeword/neovim.
+local M = {}
+
+local api = vim.api
+local fs  = require("runeword-filetree.fs")
+
+local WIDTH     = 30  -- width of the first panel
+local MIN_WIDTH = 10  -- narrower resizes are not remembered
+
+local icons = {
+  closed      = "\239\129\148",  -- U+F054 nf-fa-chevron_right
+  open        = "\239\129\184",  -- U+F078 nf-fa-chevron_down
+  folder      = "\239\129\187",  -- U+F07B nf-fa-folder
+  folder_open = "\239\129\188",  -- U+F07C nf-fa-folder_open
+  file        = "\239\133\155",  -- U+F15B nf-fa-file
+}
+
+local state = {
+  width    = WIDTH,
+  root     = nil,  -- directory shown, the cwd
+  expanded = {},   -- directory path -> true when unfolded
+  cache    = {},   -- directory path -> entries from fs.scan
+  rows     = {},   -- buffer line -> { path, name, dir, depth }
+  buf      = nil,  -- the panel buffer, shared by every tabpage
+  code_win = nil,  -- last window used for code
+  preview  = nil,  -- buffer shown by moving in the panel, not kept yet
+  ns       = api.nvim_create_namespace("runeword-filetree"),
+}
+
+local devicons = nil
+local function get_devicons()
+  if devicons == nil then
+    local ok, mod = pcall(require, "nvim-web-devicons")
+    devicons = ok and mod or false
+  end
+  return devicons
+end
+
+------------------------------------------------------------------- helpers
+
+local function is_tree_buf(buf)
+  return buf ~= nil and api.nvim_buf_is_valid(buf) and vim.bo[buf].filetype == "filetree"
+end
+
+local function is_float(win)
+  return api.nvim_win_get_config(win).relative ~= ""
+end
+
+local function is_code_win(win)
+  return win ~= nil and api.nvim_win_is_valid(win) and not is_float(win)
+    and not is_tree_buf(api.nvim_win_get_buf(win))
+end
+
+-- The panel window of the current tabpage, if open.
+local function tree_win()
+  for _, win in ipairs(api.nvim_tabpage_list_wins(0)) do
+    if is_tree_buf(api.nvim_win_get_buf(win)) then return win end
+  end
+end
+
+-- The window files are opened in: the last code window of this tabpage,
+-- else any code window, else a new one on the right of the panel.
+local function code_window()
+  local tab = api.nvim_get_current_tabpage()
+  if is_code_win(state.code_win) and api.nvim_win_get_tabpage(state.code_win) == tab then
+    return state.code_win
+  end
+  for _, win in ipairs(api.nvim_tabpage_list_wins(tab)) do
+    if is_code_win(win) then
+      state.code_win = win
+      return win
+    end
+  end
+  local win = api.nvim_open_win(api.nvim_create_buf(true, false), false, { split = "right", win = -1 })
+  state.code_win = win
+  return win
+end
+
+local function normalize(path)
+  return vim.fs.normalize(path)
+end
+
+local function under_root(path)
+  local root = state.root
+  if root == "/" then return path:sub(1, 1) == "/" end
+  return path:sub(1, #root + 1) == root .. "/"
+end
+
+local function buf_path(buf)
+  local name = api.nvim_buf_get_name(buf)
+  if name == "" or vim.bo[buf].buftype ~= "" then return nil end
+  return normalize(name)
+end
+
+-- The file of the code window, if it has one.
+local function current_file()
+  local win = state.code_win
+  if not is_code_win(win) then return nil end
+  return buf_path(api.nvim_win_get_buf(win))
+end
+
+-- Listed files, and the directories that hold them up to the root.
+local function open_files()
+  local files, dirs = {}, {}
+  for _, buf in ipairs(api.nvim_list_bufs()) do
+    if vim.bo[buf].buflisted then
+      local path = buf_path(buf)
+      if path and under_root(path) then
+        files[path] = true
+        local dir = vim.fs.dirname(path)
+        while dir and dir ~= state.root and not dirs[dir] and under_root(dir) do
+          dirs[dir] = true
+          dir = vim.fs.dirname(dir)
+        end
+      end
+    end
+  end
+  return files, dirs
+end
+
+------------------------------------------------------------------- render
+
+local schedule_refresh  -- defined with the watchers, below
+
+local function entries(dir)
+  if not state.cache[dir] then
+    state.cache[dir] = fs.scan(dir)
+    fs.watch(dir, function(path) schedule_refresh(path) end)
+  end
+  return state.cache[dir]
+end
+
+local function collect(dir, depth, rows)
+  for _, entry in ipairs(entries(dir)) do
+    table.insert(rows, { path = entry.path, name = entry.name, dir = entry.dir, depth = depth })
+    if entry.dir and state.expanded[entry.path] then
+      collect(entry.path, depth + 1, rows)
+    end
+  end
+end
+
+local function row_of(path)
+  for row, entry in ipairs(state.rows) do
+    if entry.path == path then return row end
+  end
+end
+
+-- Redraws the panel buffer and keeps the cursor on the same path,
+-- or on `focus` when given.
+local function render(focus)
+  local buf = state.buf
+  if not (buf and api.nvim_buf_is_valid(buf)) then return end
+  local win = tree_win()
+  if not focus and win then
+    local entry = state.rows[api.nvim_win_get_cursor(win)[1]]
+    focus = entry and entry.path
+  end
+
+  local rows = {}
+  collect(state.root, 0, rows)
+  local files, dirs = open_files()
+  local current = current_file()
+
+  local lines, marks = {}, {}
+  for i, entry in ipairs(rows) do
+    local indent = string.rep("  ", entry.depth)
+    local arrow, icon, icon_hl, name_hl
+    if entry.dir then
+      local open = state.expanded[entry.path]
+      arrow   = open and icons.open or icons.closed
+      icon    = open and icons.folder_open or icons.folder
+      icon_hl = "RunewordFiletreeFolder"
+      name_hl = dirs[entry.path] and "RunewordFiletreeOpenFolder" or "RunewordFiletreeFolder"
+    else
+      arrow   = " "
+      icon, icon_hl = icons.file, "RunewordFiletreeFile"
+      local dev = get_devicons()
+      if dev then
+        local ext = entry.name:match("%.([^.]+)$")
+        local dev_icon, dev_hl = dev.get_icon(entry.name, ext, { default = true })
+        if dev_icon then icon, icon_hl = dev_icon, dev_hl end
+      end
+      name_hl = (entry.path == current and "RunewordFiletreeCurrentFile")
+        or (files[entry.path] and "RunewordFiletreeOpenFile")
+        or "RunewordFiletreeFile"
+    end
+    local head = indent .. arrow .. " "
+    local line = head .. icon .. " " .. entry.name
+    lines[i] = line
+    local icon_end = #head + #icon
+    table.insert(marks, { i - 1, #indent, #indent + #arrow, "RunewordFiletreeArrow" })
+    table.insert(marks, { i - 1, #head, icon_end, icon_hl })
+    table.insert(marks, { i - 1, icon_end + 1, #line, name_hl })
+  end
+  if #lines == 0 then lines = { "" } end
+
+  vim.bo[buf].modifiable = true
+  api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+  vim.bo[buf].modifiable = false
+  api.nvim_buf_clear_namespace(buf, state.ns, 0, -1)
+  for _, m in ipairs(marks) do
+    if m[4] then
+      api.nvim_buf_set_extmark(buf, state.ns, m[1], m[2], { end_col = m[3], hl_group = m[4] })
+    end
+  end
+  state.rows = rows
+
+  local row = focus and row_of(focus)
+  if win and row then api.nvim_win_set_cursor(win, { row, 0 }) end
+end
+M.render = render
+
+-- Unfolds the directories down to path, so that its row exists.
+local function expand_to(path)
+  local dir = vim.fs.dirname(path)
+  while dir and dir ~= state.root and under_root(dir) do
+    state.expanded[dir] = true
+    dir = vim.fs.dirname(dir)
+  end
+end
+
+-- Puts the panel cursor on the file of the code window.
+function M.reveal()
+  local path = current_file()
+  if not (path and under_root(path)) then return end
+  expand_to(path)
+  render(path)
+end
+
+------------------------------------------------------------------- panel
+
+local set_keymaps  -- defined with the keymaps, below
+
+local function ensure_buf()
+  if state.buf and api.nvim_buf_is_valid(state.buf) then return state.buf end
+  local buf = api.nvim_create_buf(false, true)
+  vim.bo[buf].buftype    = "nofile"
+  vim.bo[buf].bufhidden  = "hide"
+  vim.bo[buf].swapfile   = false
+  vim.bo[buf].modifiable = false
+  vim.bo[buf].filetype   = "filetree"
+  state.buf = buf
+  set_keymaps(buf)
+  return buf
+end
+
+local function set_root(path)
+  path = normalize(path)
+  if path == state.root then return end
+  fs.unwatch_all()
+  state.root, state.cache, state.expanded = path, {}, {}
+end
+
+function M.is_open()
+  return tree_win() ~= nil
+end
+
+-- Opens the panel on the left of the tabpage, focused when `focus` is true.
+function M.open(focus)
+  if tree_win() then return end
+  set_root(vim.fn.getcwd())
+  local cur = api.nvim_get_current_win()
+  if is_code_win(cur) then state.code_win = cur end
+  local width = math.max(MIN_WIDTH, math.min(state.width, math.floor(vim.o.columns / 2)))
+  local win = api.nvim_open_win(ensure_buf(), focus == true, { split = "left", win = -1, width = width })
+  local wo = vim.wo[win]
+  wo.number, wo.relativenumber = false, false
+  wo.signcolumn, wo.foldcolumn = "no", "0"
+  wo.wrap, wo.list, wo.spell   = false, false, false
+  wo.winfixwidth, wo.winfixbuf = true, true
+  wo.cursorline                = true
+  render()
+  M.reveal()
+end
+
+function M.close()
+  local win = tree_win()
+  if win then pcall(api.nvim_win_close, win, false) end
+end
+
+function M.toggle()
+  if tree_win() then M.close() else M.open(true) end
+end
+
+------------------------------------------------------------------- keymaps
+
+set_keymaps = function(buf)
+  local function map(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { buffer = buf, nowait = true, silent = true, desc = desc })
+  end
+  map("q", M.close, "Close the file tree")
+end
+
+------------------------------------------------------------------- setup
+
+schedule_refresh = function() end
+
+local function set_highlights()
+  local links = {
+    RunewordFiletreeArrow      = "NonText",
+    RunewordFiletreeFolder     = "Directory",
+    RunewordFiletreeOpenFolder = "Title",
+    RunewordFiletreeFile       = "Normal",
+    RunewordFiletreeOpenFile   = "String",
+    RunewordFiletreeCurrentFile = "Search",
+  }
+  for name, link in pairs(links) do
+    api.nvim_set_hl(0, name, { link = link, default = true })
+  end
+end
+
+function M.setup(opts)
+  opts = opts or {}
+  state.width = opts.width or WIDTH
+  if opts.hidden then fs.hidden = opts.hidden end
+  set_highlights()
+
+  local group = api.nvim_create_augroup("RunewordFiletree", { clear = true })
+  api.nvim_create_autocmd("ColorScheme", { group = group, callback = set_highlights })
+  api.nvim_create_autocmd("WinResized", {      -- remember the width the panel is given
+    group = group,
+    callback = function()
+      local win = tree_win()
+      if win and vim.tbl_contains(vim.v.event.windows, win) then
+        local width = api.nvim_win_get_width(win)
+        if width >= MIN_WIDTH then state.width = width end
+      end
+    end,
+  })
+end
+
+return M
