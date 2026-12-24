@@ -42,7 +42,7 @@
       local map = vim.keymap.set
       local fzflua = require("fzf-lua")
 
-      map("n", "<C-f>",            fzflua.files)  -- neoscroll no longer maps <C-f>, or it would win
+      map("n", "<Leader>f",        fzflua.files)
       map("n", "'",                fzflua.files)
       map("n", "\"",               fzflua.buffers)
       map("n", "<Leader>h",        fzflua.live_grep_resume)
