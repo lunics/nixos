@@ -14,6 +14,24 @@
             show_startup_tips = false;
             pane_frames       = false;    # no frame nor title over the panes, a line still splits two panes
 
+            # that line drawn heavy (━ ┃) in matrix green: with frames off it takes border_style, and the
+            # frame colors of the theme, selected next to the focused pane; a theme part needs all its colors
+            ui.pane_frames.border_style = "heavy";
+            theme = "matrix";
+            themes.matrix = let
+              green = {
+                base       = { _args = [0 255 65]; };
+                background = { _args = [0 0 0]; };
+                emphasis_0 = { _args = [0 255 65]; };
+                emphasis_1 = { _args = [0 255 65]; };
+                emphasis_2 = { _args = [0 255 65]; };
+                emphasis_3 = { _args = [0 255 65]; };
+              };
+            in {
+              frame_selected   = green;
+              frame_unselected = green;
+            };
+
             # sessions are saved to ~/.cache/zellij (persisted) every 60s, keep the pane text too
             serialize_pane_viewport       = true;
             scrollback_lines_to_serialize = 1000;    # 0 would dump the whole 10000-line scroll buffer of every pane
