@@ -27,11 +27,9 @@ in {
                                             # module force the host config -> inf rec
         imports = [
           nixvim-modules                    # the `nixvim` definitions of every flake module
-          ./_opts.nix
           ./_plugins
           ./_autocmds
           ./_keymaps
-          ./_colorschemes.nix
         ];
       };
     };
