@@ -10,6 +10,7 @@
       # package            = pkgs.zsh;
       enableCompletion     = true;
       autocd               = true;    # automatically enter into a directory if typed directly
+      defaultKeymap        = "viins";  # emacs, vicmd, viins; zsh already picked viins from VISUAL=nvim
 
       completionInit = ''
         autoload -U compinit && compinit

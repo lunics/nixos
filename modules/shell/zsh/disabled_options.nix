@@ -14,7 +14,6 @@
       historySubstringSearch = {};
       cdpath                 = [];
       enableVteIntegration   = false;
-      defaultKeymap          = null;   # emacs, vicmd viins
       siteFunctions = {      # functions added to the zsh environment and are subject to autoloading
         # mkcd = ''          # name of the function
         #   mkdir --parents "$1" &amp;&amp; cd "$1"     # body of the function
