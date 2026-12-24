@@ -455,15 +455,38 @@ end
 
 ------------------------------------------------------------------- setup
 
-schedule_refresh = function() end
+-- Disk changes come in bursts: drop the changed listing at once, render
+-- once things settle.
+local refresh_timer = nil
+schedule_refresh = function(path)
+  if path then state.cache[path] = nil end
+  if refresh_timer then
+    refresh_timer:stop()
+  else
+    refresh_timer = (vim.uv or vim.loop).new_timer()
+  end
+  refresh_timer:start(100, 0, vim.schedule_wrap(function() render() end))
+end
+
+-- Run on UIEnter: `nvim DIR` cds into DIR and opens the panel in place of
+-- the directory buffer.
+function M.start()
+  local arg = vim.fn.argv(0)
+  if vim.fn.argc() ~= 1 or vim.fn.isdirectory(arg) == 0 then return end
+  local dir_buf = api.nvim_get_current_buf()
+  vim.cmd.cd(vim.fn.fnameescape(arg))
+  api.nvim_win_set_buf(0, api.nvim_create_buf(true, false))
+  if api.nvim_buf_is_valid(dir_buf) then pcall(api.nvim_buf_delete, dir_buf, { force = true }) end
+  M.open(true)
+end
 
 local function set_highlights()
   local links = {
-    RunewordFiletreeArrow      = "NonText",
-    RunewordFiletreeFolder     = "Directory",
-    RunewordFiletreeOpenFolder = "Title",
-    RunewordFiletreeFile       = "Normal",
-    RunewordFiletreeOpenFile   = "String",
+    RunewordFiletreeArrow       = "NonText",
+    RunewordFiletreeFolder      = "Directory",
+    RunewordFiletreeOpenFolder  = "Title",
+    RunewordFiletreeFile        = "Normal",
+    RunewordFiletreeOpenFile    = "String",
     RunewordFiletreeCurrentFile = "Search",
   }
   for name, link in pairs(links) do
@@ -489,6 +512,65 @@ function M.setup(opts)
       end
     end,
   })
+
+  api.nvim_create_autocmd("WinEnter", {        -- the last code window gets the files
+    group = group,
+    callback = function()
+      local win = api.nvim_get_current_win()
+      if is_code_win(win) then state.code_win = win end
+    end,
+  })
+  api.nvim_create_autocmd("BufEnter", {        -- follow the file of the code window
+    group = group,
+    callback = function(ev)
+      if is_tree_buf(ev.buf) then return end
+      local win = api.nvim_get_current_win()
+      if is_code_win(win) then state.code_win = win end
+      if tree_win() then vim.schedule(M.reveal) end
+    end,
+  })
+  api.nvim_create_autocmd({ "BufAdd", "BufDelete" }, {    -- open file highlights
+    group = group,
+    callback = function()
+      if tree_win() then vim.schedule(function() render() end) end
+    end,
+  })
+  api.nvim_create_autocmd("DirChanged", {      -- the tree is the cwd
+    group = group,
+    callback = function()
+      set_root(vim.fn.getcwd())
+      if tree_win() then
+        render()
+        M.reveal()
+      end
+    end,
+  })
+  api.nvim_create_autocmd("QuitPre", {         -- :q on the last code window quits past the panel
+    group = group,
+    callback = function()
+      local win = api.nvim_get_current_win()
+      if not is_code_win(win) then return end
+      for _, other in ipairs(api.nvim_tabpage_list_wins(0)) do
+        if other ~= win and is_code_win(other) then return end
+      end
+      M.close()
+    end,
+  })
+  api.nvim_create_autocmd("WinClosed", {       -- the panel alone in a tabpage goes too
+    group = group,
+    callback = function()
+      vim.schedule(function()
+        local win = tree_win()
+        if not win then return end
+        for _, other in ipairs(api.nvim_tabpage_list_wins(0)) do
+          if is_code_win(other) then return end
+        end
+        api.nvim_set_current_win(win)
+        pcall(vim.cmd, "confirm quit")
+      end)
+    end,
+  })
+  api.nvim_create_autocmd("UIEnter", { group = group, once = true, callback = M.start })
 end
 
 return M
