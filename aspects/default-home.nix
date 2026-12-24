@@ -4,7 +4,7 @@
       ai
       browser
       desktop
-      neovim
+      nixvim
       file-explorer
       git
       media

@@ -42,7 +42,7 @@
       desktop
       devops
       # editor
-      neovim
+      nixvim
       file-explorer
       gaming
       git

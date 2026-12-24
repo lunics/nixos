@@ -14,7 +14,7 @@ in {
       inputs.flake-parts.follows = "flake-parts";
     };
 
-    flake.aspects.neovim.homeManager = { config, pkgs, ... }:{
+    flake.aspects.nixvim.homeManager = { config, pkgs, ... }:{
       imports = [ inputs.nixvim.homeModules.nixvim ];
 
       _.persistent-home.dirs = [ ".local/state/nvim" ];    # undo history, shada
