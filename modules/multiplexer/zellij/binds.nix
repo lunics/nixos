@@ -113,8 +113,15 @@
       ];
     };
 
-    # Alt s again leaves the scroll mode and its search, like the preset Ctrl s
-    programs.zellij.settings.keybinds.scroll.bind = { _args = ["Alt s"]; SwitchToMode = "Normal"; };
-    programs.zellij.settings.keybinds.search.bind = { _args = ["Alt s"]; SwitchToMode = "Normal"; };
+    # in the scroll mode and its search: Alt s again leaves, like the preset Ctrl s;
+    # y copies the selection, eg. the command output picked with m (copy_on_select only acts on mouse selections)
+    programs.zellij.settings.keybinds.scroll._children = [
+      { bind = { _args = ["Alt s"]; SwitchToMode = "Normal"; }; }
+      { bind = { _args = ["y"]; Copy = {}; SwitchToMode = "Normal"; }; }
+    ];
+    programs.zellij.settings.keybinds.search._children = [
+      { bind = { _args = ["Alt s"]; SwitchToMode = "Normal"; }; }
+      { bind = { _args = ["y"]; Copy = {}; SwitchToMode = "Normal"; }; }
+    ];
   };
 }
