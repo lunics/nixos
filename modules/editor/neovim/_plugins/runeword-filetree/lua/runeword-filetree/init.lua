@@ -422,6 +422,53 @@ local function in_code(key)
   end
 end
 
+-- Mouse: a click opens the file and stays in the panel, or folds / unfolds
+-- the directory, a double click goes to the file.
+local function click(double)
+  return function()
+    local pos = vim.fn.getmousepos()
+    local win = tree_win()
+    if pos.winid ~= win then    -- clicked elsewhere: the default click
+      api.nvim_feedkeys(vim.keycode(double and "<2-LeftMouse>" or "<LeftMouse>"), "n", false)
+      return
+    end
+    local entry = state.rows[pos.line]
+    if not entry then return end
+    api.nvim_set_current_win(win)
+    api.nvim_win_set_cursor(win, { pos.line, 0 })
+    if entry.dir then
+      if not double then toggle_dir(entry) end  -- the first click of a double one already did
+    elseif double then
+      api.nvim_set_current_win(show(entry.path, true))
+    else
+      show(entry.path, true)
+    end
+  end
+end
+
+-- From the code window: open the previous (delta -1) or next (+1) file of
+-- the tree, when the panel is open and no window lies that way;
+-- else move to the window above / below.
+function M.step(delta)
+  local key = delta < 0 and "k" or "j"
+  local win = tree_win()
+  local cur = api.nvim_get_current_win()
+  if not win or not is_code_win(cur) or vim.fn.winnr(key) ~= vim.fn.winnr() then
+    vim.cmd.wincmd(key)
+    return
+  end
+  state.code_win = cur
+  M.reveal()
+  local path = current_file()
+  local row = path and row_of(path) or (delta > 0 and 0 or #state.rows + 1)
+  local i = row + delta
+  while state.rows[i] and state.rows[i].dir do i = i + delta end
+  local entry = state.rows[i]
+  if not entry then return end
+  show(entry.path, true)
+  api.nvim_win_set_cursor(win, { i, 0 })
+end
+
 ------------------------------------------------------------------- keymaps
 
 set_keymaps = function(buf)
@@ -448,6 +495,8 @@ set_keymaps = function(buf)
   map("R",       actions.refresh,      "Read the disk again")
   map("q",       M.close,              "Close the file tree")
   map("<C-o>",   focus_code,           "Go to the code window")
+  map("<LeftMouse>",   click(false),   "Open the file, or fold the directory")
+  map("<2-LeftMouse>", click(true),    "Go to the file")
   for _, key in ipairs({ "<C-^>", "<C-t>", "<Space>" }) do
     map(key, in_code(key), "Run " .. key .. " in the code window")
   end
