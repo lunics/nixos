@@ -33,6 +33,9 @@
       ## ctrl w freed for backward-kill-word, rebind exit elsewhere if needed
       # bindkey -s "^W" "exit\n"
 
+      zle -N _copy_buffer
+      bindkey "^Y" _copy_buffer           # ctrl y = copy the line to the clipboard
+
       zle -N _run_zoxide
       bindkey "^Z" _run_zoxide            # ctrl z = zoxide + fzf
 
