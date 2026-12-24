@@ -1,14 +1,16 @@
 { _options, ... }:let
   _map = _options.neovim.keymap;
 in {
+  globals = {                   # written before every extraConfigLua, whatever the file order
+    mapleader      = " ";
+    maplocalleader = " ";
+  };
+
   extraConfigLua = ''
     local map   = vim.keymap.set
     local opts1 = { noremap = true }
     local opts2 = { noremap = true, silent = true }
     local opts3 = { noremap = true, silent = true, nowait = true }
-    
-    vim.g.mapleader = " "
-    vim.g.maplocalleader = " "
 
     -- disable mapped arrow
     -- map({'n','v'}, '${_map.left}',    '<Nop>',    opts1)
