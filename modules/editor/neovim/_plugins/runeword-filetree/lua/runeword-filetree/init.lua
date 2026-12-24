@@ -283,13 +283,174 @@ function M.toggle()
   if tree_win() then M.close() else M.open(true) end
 end
 
+------------------------------------------------------------------- actions
+
+local function cursor_entry()
+  local win = tree_win()
+  if not win then return nil end
+  local row = api.nvim_win_get_cursor(win)[1]
+  return state.rows[row], row, win
+end
+
+-- Deletes a previewed buffer that nothing kept: not listed, not modified,
+-- not shown in any window.
+local function drop_preview(buf)
+  if not (buf and api.nvim_buf_is_valid(buf)) then return end
+  if vim.bo[buf].buflisted or vim.bo[buf].modified or #vim.fn.win_findbuf(buf) > 0 then return end
+  pcall(api.nvim_buf_delete, buf, {})
+end
+
+-- Shows path in the code window and returns that window. With keep the
+-- buffer is listed like an :edit, else it is a preview, dropped by the next one.
+local function show(path, keep)
+  local win    = code_window()
+  local buf    = vim.fn.bufadd(path)
+  local listed = vim.bo[buf].buflisted
+  vim.fn.bufload(buf)
+  if api.nvim_win_get_buf(win) ~= buf then api.nvim_win_set_buf(win, buf) end
+  vim.bo[buf].buflisted = keep or listed  -- entering a buffer lists it, undo that for a preview
+  local old = state.preview
+  state.preview = (not keep and not listed) and buf or nil
+  if old and old ~= buf then drop_preview(old) end
+  render()
+  return win
+end
+
+local function toggle_dir(entry)
+  state.expanded[entry.path] = not state.expanded[entry.path] or nil
+  render(entry.path)
+end
+
+-- Moves the panel cursor by delta rows and previews the file under it.
+local function move(delta)
+  local _, row, win = cursor_entry()
+  if not win then return end
+  local target = math.max(1, math.min(#state.rows, row + delta))
+  api.nvim_win_set_cursor(win, { target, 0 })
+  local entry = state.rows[target]
+  if entry and not entry.dir then show(entry.path, false) end
+end
+
+local function focus_code()
+  api.nvim_set_current_win(code_window())
+end
+
+local actions = {}
+
+-- <CR>: open the file and go to it, or fold / unfold the directory.
+function actions.open()
+  local entry = cursor_entry()
+  if not entry then return end
+  if entry.dir then return toggle_dir(entry) end
+  api.nvim_set_current_win(show(entry.path, true))
+end
+
+-- o: open the file and close the panel.
+function actions.open_close()
+  local entry = cursor_entry()
+  if not entry then return end
+  if entry.dir then return toggle_dir(entry) end
+  local win = show(entry.path, true)
+  M.close()
+  api.nvim_set_current_win(win)
+end
+
+-- <Tab>: keep the file open (or fold / unfold the directory), then go to the next row.
+function actions.keep_next()
+  local entry = cursor_entry()
+  if not entry then return end
+  if entry.dir then
+    toggle_dir(entry)
+  else
+    show(entry.path, true)
+  end
+  move(1)
+end
+
+-- l: unfold the directory, step into an unfolded one, or show the file.
+function actions.expand()
+  local entry, row, win = cursor_entry()
+  if not entry then return end
+  if not entry.dir then return show(entry.path, false) end
+  if not state.expanded[entry.path] then return toggle_dir(entry) end
+  local child = state.rows[row + 1]
+  if child and child.depth > entry.depth then api.nvim_win_set_cursor(win, { row + 1, 0 }) end
+end
+
+-- h: fold the directory, or go to the parent one.
+function actions.collapse()
+  local entry, _, win = cursor_entry()
+  if not entry then return end
+  if entry.dir and state.expanded[entry.path] then return toggle_dir(entry) end
+  local parent = row_of(vim.fs.dirname(entry.path))
+  if parent then api.nvim_win_set_cursor(win, { parent, 0 }) end
+end
+
+-- -: fold the directory that holds the row.
+function actions.close_parent()
+  local entry = cursor_entry()
+  if not entry then return end
+  local parent = vim.fs.dirname(entry.path)
+  if parent == state.root or not under_root(parent) then return end
+  state.expanded[parent] = nil
+  render(parent)
+end
+
+-- W: fold every directory, the cursor goes to the top level ancestor.
+function actions.collapse_all()
+  local entry = cursor_entry()
+  local top = entry and entry.path
+  while top and vim.fs.dirname(top) ~= state.root and under_root(vim.fs.dirname(top)) do
+    top = vim.fs.dirname(top)
+  end
+  state.expanded = {}
+  render(top)
+end
+
+-- R: read the disk again.
+function actions.refresh()
+  fs.unwatch_all()
+  state.cache = {}
+  render()
+end
+
+-- Runs key in the code window, so that its own mappings apply.
+local function in_code(key)
+  return function()
+    focus_code()
+    api.nvim_feedkeys(vim.keycode(key), "m", false)
+  end
+end
+
 ------------------------------------------------------------------- keymaps
 
 set_keymaps = function(buf)
   local function map(lhs, rhs, desc)
     vim.keymap.set("n", lhs, rhs, { buffer = buf, nowait = true, silent = true, desc = desc })
   end
-  map("q", M.close, "Close the file tree")
+  local function down() move(vim.v.count1) end
+  local function up() move(-vim.v.count1) end
+
+  map("<CR>",    actions.open,         "Open the file, or fold the directory")
+  map("o",       actions.open_close,   "Open the file and close the tree")
+  map("<Tab>",   actions.keep_next,    "Keep the file open, next row")
+  map("<S-Tab>", up,                   "Previous row")
+  map("j",       down,                 "Next row, preview the file")
+  map("<Down>",  down,                 "Next row, preview the file")
+  map("k",       up,                   "Previous row, preview the file")
+  map("<Up>",    up,                   "Previous row, preview the file")
+  map("l",       actions.expand,       "Unfold the directory, or show the file")
+  map("<Right>", actions.expand,       "Unfold the directory, or show the file")
+  map("h",       actions.collapse,     "Fold the directory, or go to the parent")
+  map("<Left>",  actions.collapse,     "Fold the directory, or go to the parent")
+  map("-",       actions.close_parent, "Fold the parent directory")
+  map("W",       actions.collapse_all, "Fold every directory")
+  map("R",       actions.refresh,      "Read the disk again")
+  map("q",       M.close,              "Close the file tree")
+  map("<C-o>",   focus_code,           "Go to the code window")
+  for _, key in ipairs({ "<C-^>", "<C-t>", "<Space>" }) do
+    map(key, in_code(key), "Run " .. key .. " in the code window")
+  end
 end
 
 ------------------------------------------------------------------- setup
