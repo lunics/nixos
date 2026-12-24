@@ -11,6 +11,7 @@
 
     # ./telescope.nix
     ./fzf-lua.nix
+    ./runeword-filetree.nix
     # ./yazi.nix
     # ./fff.nix
 
