@@ -13,6 +13,9 @@
       zle -N _run_lazygit
       bindkey "^G" _run_lazygit           # ctrl g = lazygit
 
+      # atuin binds ctrl r per keymap, so follow it instead of the bare bindkey above
+      bindkey -M viins "^K" atuin-search-viins    # ctrl k = atuin, same as ctrl r
+
       bindkey -s "^L" "clear\n"           # ctrl l = clear
 
       zle -N _run_yazi
