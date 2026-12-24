@@ -1,7 +1,5 @@
 {
   nixvim = {
-    # https://github.com/folke/noice.nvim/
-
     plugins.noice.enable = true;
 
     extraConfigLua = ''

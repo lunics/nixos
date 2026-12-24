@@ -1,7 +1,5 @@
 {
   nixvim = {
-    # https://github.com/MeanderingProgrammer/render-markdown.nvim
-
     plugins.render-markdown.enable = true;
 
     extraConfigLua = ''

@@ -25,10 +25,6 @@
       ["rg" "--files" "--hidden" "--color=never" "--no-messages" "--glob-case-insensitive"] ++ globs
     );
   in {
-    # https://github.com/ibhagwan/fzf-lua/
-    # https://github.com/ibhagwan/fzf-lua/blob/main/OPTIONS.md
-    # https://github.com/kazhala/dotfiles/blob/master/.config/nvim/lua/kaz/plugins/fzf-lua.lua
-
     extraPackages = [ pkgs.ripgrep ];  # files-cmd runs rg, fzf-lua would fall back to find without it
 
     ## require plugin nvim-web-devicons

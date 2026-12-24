@@ -1,8 +1,5 @@
 {
-  nixvim = { pkgs, ... }:{ # animate the cursor with a smear effec
-
-    # https://github.com/sphamba/smear-cursor.nvim/
-
+  nixvim = { pkgs, ... }:{
     plugins.smear-cursor.enable = true;
 
     extraConfigLua = ''

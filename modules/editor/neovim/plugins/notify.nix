@@ -1,7 +1,5 @@
 {
   nixvim = {
-    # https://github.com/rcarriga/nvim-notify
-
     plugins.notify.enable = true;
 
     extraConfigLua = ''

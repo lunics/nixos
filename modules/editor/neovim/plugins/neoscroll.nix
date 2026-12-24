@@ -1,7 +1,5 @@
 {
   nixvim = {
-    # https://github.com/karb94/neoscroll.nvim
-
     plugins.neoscroll.enable = true;
 
     extraConfigLua = ''

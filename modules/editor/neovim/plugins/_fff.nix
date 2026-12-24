@@ -1,8 +1,6 @@
 # disabled
 {
   nixvim = {
-    # https://github.com/dmtrKovalenko/fff.nvim
-
     plugins.fff.enable = true;
 
     extraConfigLue = ''

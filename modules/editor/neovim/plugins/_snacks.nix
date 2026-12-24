@@ -1,7 +1,6 @@
 # disabled
 {
   nixvim = {
-    # https://github.com/folke/snacks.nvim/
     # required by opencode
 
     plugins.snacks.enable = true;

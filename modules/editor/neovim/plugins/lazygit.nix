@@ -1,7 +1,5 @@
 {
   nixvim = {
-    # https://github.com/kdheepak/lazygit.nvim/
-
     plugins.lazygit = {
       enable   = true;
       settings = {

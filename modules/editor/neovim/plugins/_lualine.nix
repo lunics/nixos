@@ -2,8 +2,6 @@
 # alternative: https://github.com/vim-airline/vim-airline/
 {
   nixvim = {
-    # https://github.com/nvim-lualine/lualine.nvim 6K *
-
     plugins.lualine.enable = true;
 
     extraConfigLua = ''

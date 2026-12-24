@@ -1,7 +1,5 @@
 {
   nixvim = {
-    # https://github.com/max397574/better-escape.nvim
-
     plugins.better-escape.enable = true;
 
     extraConfigLua = ''

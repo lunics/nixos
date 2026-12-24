@@ -1,8 +1,8 @@
 # disabled
 {
   nixvim = {
-    # https://github.com/xiyaowong/transparent.nvim
     # ! UNFREE LICENSE !
+    # colorschemes already manages transparency
 
     plugins.transparent.enable = true;
 

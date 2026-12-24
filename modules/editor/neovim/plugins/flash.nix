@@ -1,7 +1,5 @@
 {
   nixvim = {
-    # https://github.com/folke/flash.nvim
-
     plugins.flash.enable = true;
 
     extraConfigLua = ''

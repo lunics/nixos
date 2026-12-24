@@ -1,8 +1,6 @@
 # disabled
 {
   nixvim = {
-    # https://github.com/cappyzawa/trim.nvim/
-
     plugins.trim.enable = true;
 
     extraConfigLua = ''

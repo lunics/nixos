@@ -1,9 +1,6 @@
 ## disabled, KO module 'project' not found
 {
   nixvim = {
-    # https://github.com/ahmedkhalf/project.nvim/
-    # The superior project management solution for neovim
-
     plugins.project-nvim.enable = true;
 
     extraConfigLua = ''

@@ -1,13 +1,6 @@
 # disabled
 {
   nixvim = {
-    # https://github.com/nvim-telescope/telescope.nvim/
-
-    ## https://github.com/nix-community/nixvim/tree/main/plugins/by-name/telescope/extensions
-    ## https://github.com/nvim-telescope/telescope-media-files.nvim
-    ## https://github.com/nvim-telescope/telescope-file-browser.nvim
-    ## https://github.com/debugloop/telescope-undo.nvim
-
     plugins.telescope = {
       enable = true;
       extensions = {
