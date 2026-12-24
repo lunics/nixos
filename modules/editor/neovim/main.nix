@@ -1,7 +1,4 @@
-{ config, inputs, lib, ... }:
-let
-  nixvim-modules = config.nixvim;
-in {
+{ config, inputs, lib, ... }:{
   options.nixvim = lib.mkOption {
     type    = lib.types.deferredModule;
     default = {};
@@ -14,22 +11,16 @@ in {
       inputs.flake-parts.follows = "flake-parts";
     };
 
-    flake.aspects.nixvim.homeManager = { config, pkgs, ... }:{
+    flake.aspects.nixvim.homeManager = hm@{ ... }:{    # hm: `config` stays the flake one, for config.nixvim
       imports = [ inputs.nixvim.homeModules.nixvim ];
 
       _.persistent-home.dirs = [ ".local/state/nvim" ];    # undo history, shada
 
       programs.nixvim = {
         enable = true;
-        defaultEditor = config._.editor == "nvim";  # true if editor = nvim
+        defaultEditor = hm.config._.editor == "nvim";  # true if editor = nvim
         nixpkgs.useGlobalPackages = true;   # default = false
-        _module.args._options = config._;   # nixvim already use it's own config
-                                            # only the `_` namespace: passing the
-                                            # whole `config` makes nixvim's nixpkgs
-                                            # module force the host config -> inf rec
-        imports = [
-          nixvim-modules                    # the `nixvim` definitions of every flake module
-        ];
+        imports = [ config.nixvim ];        # the `nixvim` definitions of every flake module
       };
     };
   };

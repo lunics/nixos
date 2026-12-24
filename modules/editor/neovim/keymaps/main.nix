@@ -1,6 +1,6 @@
 {
-  nixvim = { _options, ... }:let
-    _map = _options.neovim.keymap;
+  nixvim = { hmConfig, ... }:let
+    _map = hmConfig._.neovim.keymap;
   in {
     globals = {                   # written before every extraConfigLua, whatever the file order
       mapleader      = " ";
