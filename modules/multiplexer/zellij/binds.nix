@@ -19,7 +19,11 @@
       _args = ["locked"];
       _children = [
         ## placeholder bind, replace with real keybinds
-        { bind = { _args = ["Alt n"]; NewTab = {}; }; }
+        { bind = {    # new tab right after the current one (plugins/tab-new.nix), not at the end
+            _args = ["Alt n"];
+            Run = { _args = ["zellij-tab-new"]; floating = true; borderless = true; close_on_exit = true; };
+          };
+        }
         { bind = { _args = ["Alt Space"]; ToggleTab = {}; }; }    # back to the previously focused tab
         { bind = { _args = ["Alt q"]; CloseTab = {}; }; }         # close the current tab, like the preset Ctrl t x
         { bind = { _args = ["Alt e"]; EditScrollback = {}; }; }   # pane scrollback in $EDITOR (neovim), like the preset Ctrl s e
