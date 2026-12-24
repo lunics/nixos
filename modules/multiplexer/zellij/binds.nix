@@ -98,9 +98,9 @@
             };
           };
         }
-        # fzf session switcher (plugins/sessions-fzf.nix) in a floating pane
+        # fzf session switcher (plugins/sessions-fzf.nix) in a floating pane, both protocol spellings
         { bind = {
-            _args = ["Alt s"];
+            _args = ["Alt K" "Alt Shift k"];
             Run = {
               _args = ["zellij-sessions-fzf"];    # installed by plugins/sessions-fzf.nix, found on PATH
               floating = true;
@@ -109,7 +109,12 @@
             };
           };
         }
+        { bind = { _args = ["Alt s"]; SwitchToMode = "Scroll"; }; }    # scroll mode, replaces the preset Ctrl s
       ];
     };
+
+    # Alt s again leaves the scroll mode and its search, like the preset Ctrl s
+    programs.zellij.settings.keybinds.scroll.bind = { _args = ["Alt s"]; SwitchToMode = "Normal"; };
+    programs.zellij.settings.keybinds.search.bind = { _args = ["Alt s"]; SwitchToMode = "Normal"; };
   };
 }
