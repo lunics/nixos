@@ -11,6 +11,20 @@
           [[ -n $tab ]] && zellij action rename-tab-by-id ''${=tab}
         } &!    # detached, no job notice
       fi
+
+      # semantic prompt marks (OSC 133) so that zellij knows where each command and its output are:
+      # scroll mode [ ] jumps between prompts, c copies the last output, m selects the one shown (y copies)
+      if [[ -n "$ZELLIJ" ]]; then
+        _zellij-osc133-precmd() {
+          local ret=$?
+          print -n "\e]133;D;''${ret}\a\e]133;A\a"    # previous command done, prompt starts
+          [[ $PROMPT == *$'\e]133;B\a'* ]] || PROMPT="$PROMPT%{"$'\e]133;B\a'"%}"    # prompt ends, after starship set it
+        }
+        _zellij-osc133-preexec() { print -n "\e]133;C\a" }    # command output starts
+        autoload -Uz add-zsh-hook
+        precmd_functions=(_zellij-osc133-precmd $precmd_functions)    # first, to read the exit status
+        add-zsh-hook preexec _zellij-osc133-preexec
+      fi
     '';
   };
 }
