@@ -1,15 +1,7 @@
 {
-  nixvim = { pkgs, ... }:{
+  nixvim = {
     # file tree panel on the left, rewritten after the filetree of github.com/Runeword/neovim
-    # source: ./runeword-filetree/lua/runeword-filetree/
-
-    extraPlugins = [
-      (pkgs.vimUtils.buildVimPlugin {
-        pname   = "runeword-filetree";
-        version = "0.1.0";
-        src     = ./runeword-filetree;
-      })
-    ];
+    # the lua modules come from fs.nix and init.nix, next to this file
 
     extraConfigLua = ''
       local filetree = require("runeword-filetree")
