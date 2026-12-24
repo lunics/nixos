@@ -28,7 +28,6 @@ in {
         imports = [
           nixvim-modules                    # the `nixvim` definitions of every flake module
           ./_plugins
-          ./_keymaps
         ];
       };
     };
