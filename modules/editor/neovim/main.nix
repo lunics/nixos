@@ -27,7 +27,6 @@ in {
                                             # module force the host config -> inf rec
         imports = [
           nixvim-modules                    # the `nixvim` definitions of every flake module
-          ./_plugins
         ];
       };
     };
