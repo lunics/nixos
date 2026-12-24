@@ -11,19 +11,23 @@
       inputs.flake-parts.follows = "flake-parts";
     };
 
-    flake.aspects.nixvim.homeManager = {
-      imports = [ inputs.nixvim.homeModules.nixvim ];
+    flake.aspects = { aspects, ... }:{
+      neovim.includes = [ aspects.nixvim ];    # alias, a host can include neovim or nixvim
 
-      _ = {
-        persistent-home.dirs = [ ".local/state/nvim" ];    # undo history, shada
-        editor               = lib.mkDefault "nvim";        # a host can still pick another editor
-      };
+      nixvim.homeManager = {
+        imports = [ inputs.nixvim.homeModules.nixvim ];
 
-      programs.nixvim = {
-        enable = true;
-        defaultEditor = false;              # this flake exports EDITOR and VISUAL itself
-        nixpkgs.useGlobalPackages = true;   # reuse the host nixpkgs and its overlays instead of nixvim's own
-        imports = [ config.nixvim ];        # the `nixvim` definitions of every flake module
+        _ = {
+          persistent-home.dirs = [ ".local/state/nvim" ];    # undo history, shada
+          editor               = lib.mkDefault "nvim";        # a host can still pick another editor
+        };
+
+        programs.nixvim = {
+          enable = true;
+          defaultEditor = false;              # this flake exports EDITOR and VISUAL itself
+          nixpkgs.useGlobalPackages = true;   # reuse the host nixpkgs and its overlays instead of nixvim's own
+          imports = [ config.nixvim ];        # the `nixvim` definitions of every flake module
+        };
       };
     };
   };
