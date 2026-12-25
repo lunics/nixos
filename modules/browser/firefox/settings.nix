@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = { config, ... }:{
+  flake.aspects.firefox.homeManager = { config, ... }:{
     programs.firefox.profiles.${config._.user}.settings = {
       "sidebar.verticalTabs"  = true;                   # enable vertical tabs
       "sidebar.visibility"    = "always-show";

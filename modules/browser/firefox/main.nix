@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = { config, pkgs, ... }:{
+  flake.aspects.firefox.homeManager = { config, pkgs, ... }:{
     programs.firefox = {
       enable        = config._.browser == "firefox";
       package       = (pkgs.wrapFirefox (pkgs.firefox-unwrapped.override { withPipewire = true;}) {}); # Screen Sharing under Wayland

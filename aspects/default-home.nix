@@ -2,7 +2,7 @@
   flake.aspects = { aspects, ... }:{
     default-home.includes = with aspects; [
       ai
-      browser
+      firefox
       psd
       ladybird
       chromium

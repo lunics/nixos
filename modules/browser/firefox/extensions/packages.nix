@@ -6,7 +6,7 @@
 
   flake.overlays.nur = inputs.nur.overlays.default;    # applied by the builders, home-manager reuses the system pkgs
 
-  flake.aspects.browser.homeManager = { config, pkgs, ... }:{
+  flake.aspects.firefox.homeManager = { config, pkgs, ... }:{
     _.allow-unfree = with pkgs.nur.repos.rycee.firefox-addons; [ 
       enhancer-for-youtube 
       keepa

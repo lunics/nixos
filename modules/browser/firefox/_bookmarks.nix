@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = { 
+  flake.aspects.firefox.homeManager = { 
     profiles.PROFILE_NAME.bookmarks = [
       {
         name = "wikipedia";

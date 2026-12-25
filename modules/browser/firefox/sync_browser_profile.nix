@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = { config, lib, pkgs, ... }:{
+  flake.aspects.firefox.homeManager = { config, lib, pkgs, ... }:{
     config = lib.mkIf config._.firefox.profile_on_ram {
       systemd.user = {
         timers."sync_browser_profile@${config.home.username}" = {

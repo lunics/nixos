@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = { config, ... }: {
+  flake.aspects.firefox.homeManager = { config, ... }: {
     programs.firefox.policies = {
       Certificates = {
         ImportEnterpriseRoots = true;

@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = { config, lib, ... }:{
+  flake.aspects.firefox.homeManager = { config, lib, ... }:{
 
     programs.firefox.profiles.${config._.user} = {
       containersForce = true;

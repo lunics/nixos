@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = { config, ... }:{
+  flake.aspects.firefox.homeManager = { config, ... }:{
     programs.firefox.profiles.${config._.user}.extensions = {
       exactPermissions      = true;
       exhaustivePermissions = false;  # user must authorize requested permissions for all extensions

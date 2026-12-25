@@ -37,7 +37,7 @@
 
       # home manager
       ai
-      browser
+      firefox
       psd
       ladybird
       chromium
