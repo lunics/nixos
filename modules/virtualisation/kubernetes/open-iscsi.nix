@@ -1,6 +1,6 @@
 {
-  flake.aspects.kube.nixos = { pkgs, ... }:{
-    services.openiscsi = {    # required by longhorn
+  flake.aspects.open-iscsi.nixos = { pkgs, ... }:{
+    services.openiscsi = {
       enable             = true;
       package            = pkgs.openiscsi;
       name               = "iqn.2020-08.org.linux-iscsi.initiatorhost:example";
