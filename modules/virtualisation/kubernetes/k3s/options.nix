@@ -16,7 +16,7 @@
         };
         data-dir = mkOption {
           type    = types.str;
-          default = "${config._.kubernetes.btrfs-subvol}/k3s";
+          default = "${config._.kube.btrfs-subvol}/k3s";
         };
         # holds one folder per microvm on the host, the folder of the vm itself in the guest
         secrets-dir = mkOption {

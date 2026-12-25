@@ -20,8 +20,8 @@
             enable      = true;
             packages    = inputs.k0s.packages.${pkgs.stdenv.hostPlatform.system}.k0s;
             role        = "single";    # controller, controller+worker, worker, single
-            dataDir     = "${config._.kubernetes.btrfs-subvol}/k0s";
-            tokenFile   = "${config._.kubernetes.btrfs-subvol}/k0s-token";   # outside the data dir, a k0s reset must not take it
+            dataDir     = "${config._.kube.btrfs-subvol}/k0s";
+            tokenFile   = "${config._.kube.btrfs-subvol}/k0s-token";   # outside the data dir, a k0s reset must not take it
             clusterName = "k0s";
             spec        = {};
             configText  = "";      # the configuration file in yaml format
@@ -29,7 +29,7 @@
           };
 
           # merged into the btrfs layout by the disk aspect, the data dir lives there
-          _.disk.subvolumes."/kubernetes".mountpoint = config._.kubernetes.btrfs-subvol;
+          _.disk.subvolumes."/kubernetes".mountpoint = config._.kube.btrfs-subvol;
 
           # nothing to declare for preservation, the data dir sits on the kubernetes btrfs subvolume
         };
