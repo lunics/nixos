@@ -5,6 +5,7 @@
       browser
       psd
       ladybird
+      chromium
       desktop
       nixvim
       file-explorer

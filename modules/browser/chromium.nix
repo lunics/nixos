@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = {
+  flake.aspects.chromium.homeManager = {
     _.persistent-home.dirs = [ ".config/chromium" ];
 
     programs.chromium = {

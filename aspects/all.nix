@@ -40,6 +40,7 @@
       browser
       psd
       ladybird
+      chromium
       # client_mail
       desktop
       devops
