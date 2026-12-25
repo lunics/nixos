@@ -3,7 +3,7 @@
     _.persistent-home.dirs = [ ".config/chromium" ];
 
     programs.chromium = {
-      enable = false;
+      enable = true;
       commandLineArgs = [
         "--ozone-platform-hint=wayland"
         "--load-media-router-component-extension=1"

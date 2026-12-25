@@ -1,7 +1,7 @@
 {
   flake.aspects.firefox.homeManager = { config, pkgs, ... }:{
     programs.firefox = {
-      enable        = config._.browser == "firefox";
+      enable        = true;
       package       = (pkgs.wrapFirefox (pkgs.firefox-unwrapped.override { withPipewire = true;}) {}); # Screen Sharing under Wayland
       configPath    = config._.firefox.path;
       languagePacks = [ "fr" "en-US" ];

@@ -3,7 +3,7 @@
     _.persistent-home.dirs = [ ".librewolf" ];
 
     programs.librewolf = {
-      enable  = false;
+      enable  = true;
       settings = {
         "webgl.disabled" = false;
         "privacy.resistFingerprinting" = false;
