@@ -27,6 +27,16 @@
         { bind = { _args = ["Alt Space"]; ToggleTab = {}; }; }    # back to the previously focused tab
         { bind = { _args = ["Alt q"]; CloseTab = {}; }; }         # close the current tab, like the preset Ctrl t x
         { bind = { _args = ["Alt e"]; EditScrollback = {}; }; }   # pane scrollback in $EDITOR (neovim), like the preset Ctrl s e
+        { bind = {    # ghost: fuzzy command launcher, the command runs in a floating pane (plugins/ghost.nix)
+            _args = ["Alt f"];    # instead of the preset ToggleFloatingPanes
+            LaunchOrFocusPlugin = {
+              _args      = ["file:~/.config/zellij/plugins/ghost.wasm"];
+              floating   = true;
+              shell      = "zsh";
+              shell_flag = "-ic";    # interactive, so the aliases and functions of zsh are known
+            };
+          };
+        }
         { bind = { _args = ["Ctrl Alt h"]; MoveTab = "Left"; }; }     # move the focused tab one place left
         { bind = { _args = ["Ctrl Alt l"]; MoveTab = "Right"; }; }    # and right, like the preset Alt i / Alt o
         # split 80/20: a new pane below, then 6 resize steps of 5% of the screen shrink it to ~20%
