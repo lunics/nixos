@@ -5,5 +5,10 @@
       type    = types.str;
       default = "/var/lib/kubernetes";
     };
+    # longhorn storage, needs the iscsi initiator on every node
+    options._.longhorn = mkOption {
+      type    = types.bool;
+      default = false;
+    };
   };
 }
