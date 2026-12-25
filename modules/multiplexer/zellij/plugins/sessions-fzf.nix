@@ -6,6 +6,7 @@
       name = "zellij-sessions-fzf";
       runtimeInputs = [pkgs.fzf];
       text = ''
+        trap zellij-hide-floating EXIT    # hide again the floating panes this pane brought up (hide-floating.nix)
         sessions=$(zellij list-sessions -s 2>/dev/null | grep -vxF "''${ZELLIJ_SESSION_NAME:-}" || true)
         status=0
         result=$(printf '%s\n' "$sessions" | grep -v '^$' | fzf --print-query --color 'border:#ffffff') || status=$?    # white border over the global fzf look

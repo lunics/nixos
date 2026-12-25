@@ -6,6 +6,7 @@
       name = "zellij-session-rename";
       runtimeInputs = [pkgs.fzf];
       text = ''
+        trap zellij-hide-floating EXIT    # hide again the floating panes this pane brought up (hide-floating.nix)
         current=''${ZELLIJ_SESSION_NAME:-}    # a new pane gets the current name, even after a rename
         # fzf as a boxed input line: the current name is the grey ghost text, typing replaces it
         status=0

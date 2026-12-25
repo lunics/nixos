@@ -6,6 +6,7 @@
       name = "zellij-tabs-fzf";
       runtimeInputs = [pkgs.fzf pkgs.jq];
       text = ''
+        trap zellij-hide-floating EXIT    # hide again the floating panes this pane brought up (hide-floating.nix)
         # the floating pane of this script sits in the current tab
         current=$(zellij action list-panes -j -t 2>/dev/null | jq -r --argjson id "''${ZELLIJ_PANE_ID:--1}" \
           '.[] | select(.id == $id and (.is_plugin | not)) | .tab_name' || true)
