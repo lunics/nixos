@@ -59,12 +59,18 @@
                 }
                 children
               }
-              // ## commented out for now: a lone floating pane without its own size (Alt f) takes 70% x 70%, twice the default area
-              // swap_floating_layout "enlarged" {
-              //   floating_panes max_panes=1 {
-              //     pane x="15%" y="15%" width="70%" height="70%"
-              //   }
-              // }
+              // floating panes without their own size take 70% x 70%, twice the default area: ghost (Alt f)
+              // alone, then ghost and the command it runs (2 panes); the size options of LaunchOrFocusPlugin
+              // are not applied, they only reach the plugin as its configuration
+              swap_floating_layout "enlarged" {
+                floating_panes max_panes=1 {
+                  pane x="15%" y="15%" width="70%" height="70%"
+                }
+                floating_panes max_panes=2 {
+                  pane x="15%" y="15%" width="70%" height="70%"
+                  pane x="15%" y="15%" width="70%" height="70%"
+                }
+              }
             }
           '';
           attachExistingSession = true;
