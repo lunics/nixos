@@ -42,6 +42,7 @@
       ladybird
       chromium
       librewolf
+      zen
       # client_mail
       desktop
       devops

@@ -7,6 +7,7 @@
       ladybird
       chromium
       librewolf
+      zen
       desktop
       nixvim
       file-explorer

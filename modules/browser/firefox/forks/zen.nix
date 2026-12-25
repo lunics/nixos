@@ -4,7 +4,7 @@
     inputs.nixpkgs.follows = "nixpkgs"; 
   };
 
-  flake.aspects.browser.homeManager = { config, lib, ... }:{
+  flake.aspects.zen.homeManager = { config, lib, ... }:{
     imports = [ inputs.zen-browser.homeModules.beta ];    # beta, twilight, twilight-official
 
     programs.zen-browser.enable = lib.mkDefault false;
