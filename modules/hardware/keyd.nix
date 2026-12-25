@@ -1,0 +1,23 @@
+{
+  flake.aspects.options.vars = { lib, ... }: with lib; {
+    options._.keyd-ids = mkOption {
+      type    = types.listOf types.str;
+      default = ["0001:0001"];     # get ids with: sudo keyd monitor, "*" = all keyboards, even zmk ones
+    };
+  };
+
+  flake.aspects.keyd.nixos = { config, ... }:{
+    services.keyd = {
+      enable = true;
+      keyboards.internal = {
+        ids = config._.keyd-ids;
+        settings = {
+          global.chord_timeout = 40;    # in ms
+          main."j+k" = "esc";
+          main."j+l" = "enter";
+          main."h+l" = "backspace";
+        };
+      };
+    };
+  };
+}
