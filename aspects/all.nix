@@ -38,6 +38,7 @@
       # home manager
       ai
       browser
+      psd
       # client_mail
       desktop
       devops

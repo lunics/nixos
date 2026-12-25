@@ -3,6 +3,7 @@
     default-home.includes = with aspects; [
       ai
       browser
+      psd
       desktop
       nixvim
       file-explorer

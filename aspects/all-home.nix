@@ -3,6 +3,7 @@
     all-home.includes = with aspects; [
       ai
       browser
+      psd
       # client_mail
       desktop
       devops

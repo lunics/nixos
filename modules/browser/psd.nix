@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = {
+  flake.aspects.psd.homeManager = {
     services.psd = {
       enable      = false;    # replaced by manual sync profile
       browsers    = [ 
