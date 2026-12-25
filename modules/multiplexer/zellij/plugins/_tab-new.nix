@@ -1,4 +1,5 @@
 {
+  ## disabled (_ prefix): Alt n uses the new-tab-next plugin, faster; drop this file once the plugin is tested
   flake.aspects.zellij.homeManager = { pkgs, ... }:
   let
     # new tab right after the current one, zellij always appends it at the end and has no option for it

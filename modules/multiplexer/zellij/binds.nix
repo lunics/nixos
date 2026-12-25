@@ -19,9 +19,9 @@
       _args = ["locked"];
       _children = [
         ## placeholder bind, replace with real keybinds
-        { bind = {    # new tab right after the current one (plugins/tab-new.nix), not at the end
+        { bind = {    # new tab right after the current one (plugins/new-tab-next.nix), not at the end
             _args = ["Alt n"];
-            Run = { _args = ["zellij-tab-new"]; floating = true; borderless = true; close_on_exit = true; };
+            MessagePlugin = { _args = ["new-tab-next-to-current"]; name = "new-tab-right"; launch_new = false; };
           };
         }
         { bind = { _args = ["Alt Space"]; ToggleTab = {}; }; }    # back to the previously focused tab
