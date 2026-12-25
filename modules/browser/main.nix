@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = { config, ... }:{
+  flake.aspects.main.homeManager = { config, ... }:{
 
     home.sessionVariables.BROWSER = "${config._.browser}";
 
