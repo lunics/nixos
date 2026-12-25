@@ -1,7 +1,10 @@
 {
   flake.aspects = { aspects, ... }:{
     k3s = {
-      includes = with aspects; [ kube ];
+      includes = with aspects; [
+        kube
+        open-iscsi
+      ];
 
       nixos = { config, lib, pkgs, ... }:
       let
