@@ -4,6 +4,7 @@
       ai
       browser
       psd
+      ladybird
       desktop
       nixvim
       file-explorer

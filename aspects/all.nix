@@ -39,6 +39,7 @@
       ai
       browser
       psd
+      ladybird
       # client_mail
       desktop
       devops
