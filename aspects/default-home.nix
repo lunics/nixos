@@ -6,6 +6,7 @@
       psd
       ladybird
       chromium
+      librewolf
       desktop
       nixvim
       file-explorer

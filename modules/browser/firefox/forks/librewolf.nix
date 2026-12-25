@@ -1,5 +1,5 @@
 {
-  flake.aspects.browser.homeManager = {
+  flake.aspects.librewolf.homeManager = {
     _.persistent-home.dirs = [ ".librewolf" ];
 
     programs.librewolf = {

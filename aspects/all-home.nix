@@ -6,6 +6,7 @@
       psd
       ladybird
       chromium
+      librewolf
       # client_mail
       desktop
       devops
