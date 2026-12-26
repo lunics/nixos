@@ -43,6 +43,20 @@
       hl.bind(SCTRL  .. " + j", hl.dsp.window.move({ direction = "down"  }))
       hl.bind(SCTRL  .. " + k", hl.dsp.window.move({ direction = "up"    }))
       hl.bind(SCTRL  .. " + l", hl.dsp.window.move({ direction = "right" }))
+        -- fills the screen without the fullscreen state, so windows below stay rendered
+      hl.bind("CTRL + return", function()
+        local window  = hl.get_active_window()
+        local monitor = hl.get_active_monitor()
+        if not window or not monitor then return end
+
+        if window.floating then
+          hl.dispatch(hl.dsp.window.float({ action = "off" }))
+        else
+          hl.dispatch(hl.dsp.window.float({ action = "on" }))
+          hl.dispatch(hl.dsp.window.resize({ x = monitor.width / monitor.scale, y = monitor.height / monitor.scale }))
+          hl.dispatch(hl.dsp.window.move({ x = monitor.x, y = monitor.y }))
+        end
+      end)
       hl.bind(SUPER  .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true }) -- super + left click  = move window
       hl.bind(SUPER  .. " + mouse:273", hl.dsp.window.resize(), { mouse = true }) -- super + right click = resize window
 
