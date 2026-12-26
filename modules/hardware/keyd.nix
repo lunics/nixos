@@ -14,8 +14,9 @@
         settings = {
           global.chord_timeout = 40;    # in ms
           main."j+k" = "esc";
-          main."j+l" = "enter";
+          main."h+k" = "enter";
           main."h+l" = "backspace";
+          main."h+j" = "backspace";
           control.h = "left";
           control.l = "right";
           control.j = "down";
