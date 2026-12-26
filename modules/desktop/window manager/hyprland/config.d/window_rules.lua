@@ -51,6 +51,12 @@ hl.window_rule({
   border_size = 0,
 })
 
+hl.window_rule({ -- keep the live wallpaper sharp through the transparent terminals
+  name    = "no-blur-terminal",
+  match   = { class = terminal },
+  no_blur = true,
+})
+
 -- only the dms bar instead of every layer, see fadeLayersIn/fadeLayersOut in animations.lua
 -- hl.layer_rule({
 --   name    = "no-anim-dms-bar",
