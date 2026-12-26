@@ -79,6 +79,12 @@
               notify "the url could not be copied"
               exit 1
             fi
+
+            # the host only, a youtube.com in the path or after an @ is refused
+            if [[ ! "$stream" =~ ^https?://([a-z0-9-]+\.)*(youtube\.com|youtu\.be|twitch\.tv)(/|\?|$) ]]; then
+              notify "url not supported: $stream"
+              exit 1
+            fi
           fi
 
           mpvpaper --fork -o "panscan=1.0 loop-file=inf loop-playlist=inf ytdl-format=best[height<=?1080]" ALL "$stream"
