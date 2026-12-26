@@ -98,10 +98,11 @@
           widgetOutlineThickness = 1;
           fontScale = 1.0;
           iconScale = 1.0;
-          autoHide = false;
+          # both are needed to hide the bar under overlapping windows, hover brings it back
+          autoHide = true;
           autoHideStrict = false;
           autoHideDelay = 250;
-          showOnWindowsOpen = false;
+          showOnWindowsOpen = true;    # misleading name: only show when no window covers the bar strip
           openOnOverview = false;
           visible = true;
           popupGapsAuto = true;
