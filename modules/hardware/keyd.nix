@@ -30,7 +30,11 @@
           control.l = "right";
           control.j = "down";
           control.k = "up";
-          "control+shift".l = "C-S-l";  # kept whole for zsh clear, control.l alone would turn it into shift right
+          "control+shift" = {
+            l = "C-S-l";                # kept whole for zsh clear, control.l alone would turn it into shift right
+            j = "macro(scrolldown)";    # mouse wheel, the macro repeats it while held
+            k = "macro(scrollup)";
+          };
           "control+alt" = {             # kept whole for tmux and zellij, control alone would turn them into alt arrows
             h = "C-A-h";
             j = "C-A-j";
