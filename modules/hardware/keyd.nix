@@ -6,7 +6,9 @@
     };
   };
 
-  flake.aspects.keyd.nixos = { config, ... }:{
+  flake.aspects.keyd.nixos = { config, pkgs, ... }:{
+    environment.systemPackages = [ pkgs.keyd ];    # the module only runs the daemon, keyd monitor needs the cli
+
     services.keyd = {
       enable = true;
       keyboards.internal = {
@@ -26,4 +28,5 @@
       };
     };
   };
+
 }
