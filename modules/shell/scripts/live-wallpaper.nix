@@ -23,7 +23,7 @@
             *) notify-send "live wallpaper" "no stream url to play"; exit 1 ;;
           esac
 
-          mpvpaper --fork -o "no-audio loop-file=inf loop-playlist=inf ytdl-format=best[height<=?1080]" ALL "$stream"
+          mpvpaper --fork -o "loop-file=inf loop-playlist=inf ytdl-format=best[height<=?1080]" ALL "$stream"
         '';
       })
     ];
