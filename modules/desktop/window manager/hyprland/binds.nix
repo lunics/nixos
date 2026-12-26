@@ -30,6 +30,7 @@
       hl.bind(SUPER  .. " + T",     hl.dsp.exec_cmd("alacritty"))
       hl.bind(SSHIFT .. " + T",     hl.dsp.exec_cmd("alacritty --title terminal_floats"))
       hl.bind(SUPER  .. " + V",     hl.dsp.exec_cmd("toggle_vpn"))
+      hl.bind(SSHIFT .. " + W",     hl.dsp.exec_cmd("toggle-video-wallpaper"))
 
         -- WINDOWS --
       hl.bind(SUPER  .. " + H",     hl.dsp.focus({ direction = "left"  }))
