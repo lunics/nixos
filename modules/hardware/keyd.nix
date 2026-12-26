@@ -18,6 +18,8 @@
           main."h+l" = "backspace";
           control.h = "left";
           control.l = "right";
+          control.j = "down";
+          control.k = "up";
           "control+shift".l = "C-S-l";  # kept whole for zsh clear, control.l alone would turn it into shift right
         };
       };
