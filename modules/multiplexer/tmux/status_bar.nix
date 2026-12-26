@@ -12,6 +12,7 @@
       set -g window-status-style          " fg=white bold"  # colour232
       set -g window-status-format         " #W "
       #set -g window-status-current-style  " bg=black bold"         # current window background
+      set -g window-status-current-style  default                   # tmux underscores the current window by default
       set -g window-status-current-format " #[fg=lime]#W "          # current window font
       set -g monitor-activity off           # disable window activity background color
       ## ajouter #F après #W pour afficher le précédent tab utilisé
