@@ -64,10 +64,10 @@
       # hybrid-sleep Hibernate and suspend  # save state to RAM then to disk so the power on is faster if battery is still on
       # Suspend & hibernate                 # Suspend the system, wake after a period of time and put it into hibernate
       logout   = "systemctl restart getty@tty1.service";
-      poweroff = "save_env && sudo /run/current-system/sw/bin/poweroff";
+      suspend  = "power suspend";
+      poweroff = "power poweroff";
+      reboot   = "power reboot";
       shutdown = "poweroff";
-      suspend  = "save_env && systemctl suspend";
-      reboot   = "save_env && systemctl reboot";
       restart  = "reboot";
       battery  = "sudo tlp chargeonce";       ## delete if charge_once used
       charge_once  = "sudo tlp chargeonce";
