@@ -25,6 +25,7 @@
           main."h+k" = "enter";
           main."h+l" = "backspace";
           main."h+j" = "backspace";
+          main.capslock = "overload(control, esc)";    # held = ctrl, tapped alone = escape
           control.h = "left";
           control.l = "right";
           control.j = "down";
