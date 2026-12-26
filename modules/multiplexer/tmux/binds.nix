@@ -12,7 +12,7 @@
       # bind Space list-panes                 # replace by fzf
       bind Enter break-pane                   # ???
 
-      bind -n M-a command-prompt "rename-window %%"
+      bind -n M-r command-prompt "rename-window %%"
       # bind -n M-d detach-client             # disable detach capability
       # bind -n M-f                           # used by the floax plugin to run floated window
       bind -n M-${_tmux.prev_tab} prev        # go to prev tab/window
