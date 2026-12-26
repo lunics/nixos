@@ -12,7 +12,9 @@
         ];
 
         text = ''
-          if pkill -x mpvpaper; then
+          # nixpkgs wraps mpvpaper: the process name is .mpvpaper-wrap, so
+          # -x mpvpaper never matched; match the argv[0] the wrapper keeps
+          if pkill -f '(^|/)mpvpaper( |$)'; then
             exit 0
           fi
 
