@@ -35,4 +35,27 @@
     };
   };
 
+  flake.aspects.keyd.homeManager = { pkgs, ... }:{
+    # per-window bindings layered over /etc/keyd/*.conf, applied when the window gets the focus
+    xdg.configFile."keyd/app.conf".text = ''
+      [firefox]
+      control.k = C-k
+    '';
+
+    systemd.user.services.keyd-application-mapper = {
+      Unit = {
+        Description = "keyd per-application bindings, follows the focused window";
+        PartOf      = [ "hyprland-session.target" ];
+        After       = [ "hyprland-session.target" ];
+      };
+      Service = {
+        Type        = "simple";
+        ExecStart   = "${pkgs.keyd}/bin/keyd-application-mapper";
+        Environment = [ "KEYD_BIN=${pkgs.keyd}/bin/keyd" ];    # the mapper's wrapper leaves keyd out of its PATH
+        Restart     = "on-failure";
+        RestartSec  = 5;
+      };
+      Install.WantedBy = [ "hyprland-session.target" ];
+    };
+  };
 }
