@@ -16,7 +16,8 @@
       # atuin binds ctrl r per keymap, so follow it instead of the bare bindkey above
       bindkey -M viins "^K" atuin-search-viins    # ctrl k = atuin, same as ctrl r
 
-      bindkey -s "^L" "clear\n"           # ctrl l = clear
+      bindkey -s "^L"        "clear\n"    # ctrl shift l = clear, legacy encoding: keyd turns ctrl l into right
+      bindkey -s "^[[108;6u" "clear\n"    # ctrl shift l = clear, kitty keyboard protocol encoding
 
       zle -N _run_yazi
       bindkey '^I' _run_yazi              # tab when prompt is empty to run yazi
