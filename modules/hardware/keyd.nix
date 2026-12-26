@@ -47,6 +47,7 @@
     xdg.configFile."keyd/app.conf".text = ''
       [firefox]
       control.k = C-k
+      control.l = C-l
     '';
 
     systemd.user.services.keyd-application-mapper = {
