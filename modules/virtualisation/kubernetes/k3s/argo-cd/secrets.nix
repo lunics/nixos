@@ -13,12 +13,13 @@
         else if clan-path != null && clan-path != "/no-such-path" then clan-path else sops-path;
 
     admin-password = resolve "argo-cd-admin-password" "password-hash" "argo-cd/admin-password";
-    tls-key        = resolve "argo-cd-tls"            "tls.key"       "kube/tls.key";
-    tls-crt        = resolve "argo-cd-tls"            "tls.crt"       "kube/tls.crt";
+    ## tls left to cert-manager later, restore these lines to deploy it again
+    # tls-key        = resolve "argo-cd-tls"            "tls.key"       "kube/tls.key";
+    # tls-crt        = resolve "argo-cd-tls"            "tls.crt"       "kube/tls.crt";
 
-    missing = optional (admin-password == null) "the admin password"
-           ++ optional (tls-key == null)        "tls.key"
-           ++ optional (tls-crt == null)        "tls.crt";
+    missing = optional (admin-password == null) "the admin password";
+         # ++ optional (tls-key == null)        "tls.key"
+         # ++ optional (tls-crt == null)        "tls.crt";
   in {
     config = mkIf (config.services.k3s.role == "server") (mkMerge [
       {
@@ -30,7 +31,7 @@
 
       (mkIf (missing == []) {
         systemd.services.argo-cd-secrets = {
-          description = "Provision Argo CD certificate and admin password";
+          description = "Provision Argo CD admin password";
           wantedBy    = [ "multi-user.target" ];
           after       = [ "argo-cd-helm-chart.service" ];
           requires    = [ "argo-cd-helm-chart.service" ];
@@ -39,6 +40,10 @@
             Type            = "oneshot";
             RemainAfterExit = true;
           };
+          ## tls left to cert-manager later, nix strings take no comment, restore after stringData:
+          # data:
+          #   tls.key: $(base64 -w0 ${tls-key})
+          #   tls.crt: $(base64 -w0 ${tls-crt})
           script = ''
             until ${config._.k3s.kubectl} get namespace argo-cd >/dev/null 2>&1; do
               sleep 1
@@ -54,9 +59,6 @@
             stringData:
               admin.password: "$(cat ${admin-password})"
               admin.passwordMtime: "2026-01-01T00:00:00Z"
-            data:
-              tls.key: $(base64 -w0 ${tls-key})
-              tls.crt: $(base64 -w0 ${tls-crt})
             EOF
           '';
         };

@@ -2,7 +2,8 @@
   # /run/secrets is relinked on every activation, virtiofsd needs a folder that stays put
   flake.aspects.microvm.nixos = { config, lib, ... }:
   let
-    server-generators = ["kubernetes-pki" "argo-cd-admin-password" "argo-cd-tls" "argo-cd-ssh-kube-repo" "k3s-token"];
+    ## argo-cd-tls left out until cert-manager, add it back after argo-cd-admin-password to share it again
+    server-generators = ["kubernetes-pki" "argo-cd-admin-password" "argo-cd-ssh-kube-repo" "k3s-token"];
     agent-generators  = ["k3s-token"];
 
     # deployed secrets already generated, the path of a public file throws while ungenerated
