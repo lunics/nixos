@@ -1,5 +1,5 @@
 {
-  flake.aspects.ghostty.homeManager = { pkgs, ... }:{
+  flake.aspects.ghostty.homeManager = { config, pkgs, ... }:{
     home.packages = with pkgs; [
       ghostty
     ];
@@ -28,8 +28,7 @@
       clipboard-paste-protection     = true
       clipboard-trim-trailing-spaces = true
       copy-on-select                 = true
-      # previously restore_tmux
-      initial-command                = zellij-last-session
+      initial-command                = ${config._.init-multiplexer}
       working-directory              = home
       auto-update                    = off
       link-url                       = true
