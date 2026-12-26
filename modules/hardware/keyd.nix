@@ -31,6 +31,12 @@
           control.j = "down";
           control.k = "up";
           "control+shift".l = "C-S-l";  # kept whole for zsh clear, control.l alone would turn it into shift right
+          "control+alt" = {             # kept whole for tmux and zellij, control alone would turn them into alt arrows
+            h = "C-A-h";
+            j = "C-A-j";
+            k = "C-A-k";
+            l = "C-A-l";
+          };
         };
       };
     };
