@@ -5,7 +5,9 @@
       extraConfig = ''
         set -g @sessionx-prefix on               #  bind '<mykey>' with the tmux '<prefix>'
         # set -g @sessionx-bind 's'               
-        bind -n M-s run-shell -b "${pkgs.tmuxPlugins.tmux-sessionx}/share/tmux-plugins/sessionx/scripts/sessionx.sh";
+        # session switcher, legacy (M-K) and csi-u (M-S-k) spellings of alt + shift + k
+        bind -n M-K   run-shell -b "${pkgs.tmuxPlugins.tmux-sessionx}/share/tmux-plugins/sessionx/scripts/sessionx.sh";
+        bind -n M-S-k run-shell -b "${pkgs.tmuxPlugins.tmux-sessionx}/share/tmux-plugins/sessionx/scripts/sessionx.sh";
         set -g @sessionx-x-path "${config._.tmux.sessions-dir}"
         set -g @sessionx-fzf-builtin-tmux 'true'    # Uses fzf --tmux instead of fzf-tmux
         set -g @sessionx-filter-current 'true'      # the current session will not be shown on first view
