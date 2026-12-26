@@ -1,9 +1,9 @@
 {
-  flake.aspects.kernel.nixos = { pkgs, ... }:{
+  flake.aspects.kernel.nixos = { lib, pkgs, ... }:{
     boot = {
       kernelPackages = pkgs.linuxPackages_zen;
 
-      kernel.sysctl."net.ipv4.ip_forward" = 1;
+      kernel.sysctl."net.ipv4.ip_forward" = lib.mkDefault 1;  # the kube aspect sets it too
 
       kernelParams = [
         "mem_sleep_default=deep"
