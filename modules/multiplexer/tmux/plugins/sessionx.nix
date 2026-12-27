@@ -17,13 +17,18 @@
         set -g @sessionx-fzf-builtin-tmux 'true'    # Uses fzf --tmux instead of fzf-tmux
         set -g @sessionx-filter-current 'true'      # the current session will not be shown on first view
         set -g @sessionx-window-mode 'true'         # all the windows listed rather than sessions only
-        set -g @sessionx-tree-mode 'true'           # replace the preview by a hierarchy of sessions and windows
-        set -g @sessionx-preview-enabled 'true'
+        ## tree-mode only shaped the preview, now off, and sessionx reads 'on' not 'true'
+        set -g @sessionx-tree-mode 'true'
+        set -g @sessionx-preview-enabled 'false'    # no preview, like the zellij switchers
         set -g @sessionx-zoxide-mode 'true'         # a non-result will be sent to zoxide for path matching
         # set -g @sessionx-window-height '80%'
         # set -g @sessionx-window-width '80%'
-        # set -g @sessionx-prompt "ea:"
-        # set -g @sessionx-pointer "▶ "
+        # the look of the zellij switchers, FZF_DEFAULT_OPTS gives the rest (main.nix): sessionx
+        # passes these after it, on the fzf command line, so they win over the environment
+        set -g @sessionx-layout "reverse"
+        set -g @sessionx-prompt "> "
+        set -g @sessionx-pointer " "                                    # an empty value falls back to the sessionx arrow
+        set -g @sessionx-additional-options "--color border:#ffffff"    # replaces its pointer, spinner and marker colors
       '';
     } ];
   };
