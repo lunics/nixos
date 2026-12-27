@@ -20,7 +20,7 @@
         ## tree-mode only shaped the preview, now off, and sessionx reads 'on' not 'true'
         set -g @sessionx-tree-mode 'true'
         set -g @sessionx-preview-enabled 'false'    # no preview, like the zellij switchers
-        set -g @sessionx-zoxide-mode 'true'         # a non-result will be sent to zoxide for path matching
+        set -g @sessionx-zoxide-mode 'on'           # a non-result will be sent to zoxide for path matching
         # set -g @sessionx-window-height '80%'
         # set -g @sessionx-window-width '80%'
         # the look of the zellij switchers, FZF_DEFAULT_OPTS gives the rest (main.nix): sessionx
