@@ -14,15 +14,22 @@
     '';
   in {
     _.persistent-home.dirs = [
-      ".terraform.d"                                            # tofu login credentials
-      { directory = ".local/share/openbao"; mode = "0700"; }    # bao token, through the token helper
+      { directory = ".local/share/terraform"; mode = "0700"; }    # tofu login credentials, through ~/.config/opentofu
+      { directory = ".local/share/openbao";   mode = "0700"; }    # bao token, through the token helper
     ];
 
     systemd.user.sessionVariables.BAO_CONFIG_PATH = config-path;    # bao run by user services sees the token helper too
 
-    xdg.configFile."openbao/config.hcl".text = ''
-      token_helper = "${token-helper}"
-    '';
+    xdg.enable = true;    # tofu takes $XDG_CONFIG_HOME/opentofu over ~/.terraform.d only if that variable is set
+
+    xdg.configFile = {
+      "openbao/config.hcl".text = ''
+        token_helper = "${token-helper}"
+      '';
+
+      # tofu has no variable to move its config dir, so it is linked to the persisted one
+      "opentofu".source = config.lib.file.mkOutOfStoreSymlink "${config._.local_share}/terraform";
+    };
 
     home = {
       packages = with pkgs; [
