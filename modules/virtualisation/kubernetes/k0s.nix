@@ -18,13 +18,12 @@
 
           services.k0s = {
             enable      = true;
-            packages    = inputs.k0s.packages.${pkgs.stdenv.hostPlatform.system}.k0s;
+            package     = inputs.k0s.packages.${pkgs.stdenv.hostPlatform.system}.k0s;
             role        = "single";    # controller, controller+worker, worker, single
             dataDir     = "${config._.kube.btrfs-subvol}/k0s";
             tokenFile   = "${config._.kube.btrfs-subvol}/k0s-token";   # outside the data dir, a k0s reset must not take it
             clusterName = "k0s";
-            spec        = {};
-            configText  = "";      # the configuration file in yaml format
+            spec        = {};      # generates /etc/k0s/k0s.yaml, configFile is read-only
             extraArgs   = "";      # extra arguments to pass to systemd ExecStart
           };
 
