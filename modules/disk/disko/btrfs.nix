@@ -33,7 +33,7 @@
             mountOptions = ["nodev" "nosuid" "noexec" "noauto" "x-systemd.automount" "x-systemd.idle-timeout=10min"] ++ _.btrfs_opts;
           };
         }
-        _.btrfs-subvol
+        (mapAttrs (name: sub: removeAttrs sub ["data-cow"]) _.btrfs-subvol)   # unknown to disko
       ];
     };
   in {

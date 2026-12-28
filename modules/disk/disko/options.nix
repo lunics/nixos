@@ -58,6 +58,10 @@
               type    = types.listOf types.str;
               default = config._.disk.btrfs_opts;
             };
+            data-cow = mkOption {     # false: chattr +C, inherited by new files, no checksum nor compression
+              type    = types.bool;
+              default = true;
+            };
           };
         });
         default = {};
