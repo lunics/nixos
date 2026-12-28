@@ -5,9 +5,7 @@
       "overlay"           # containerd overlayfs snapshotter
       "vxlan"             # flannel default backend
       "nf_conntrack"
-      "iptable_nat"
-      "iptable_filter"
-      "ip_tables"
+      # no iptable_nat, iptable_filter nor ip_tables: legacy iptables, missing from the nixos kernels
       "xt_conntrack"
       "xt_MASQUERADE"
     ];
