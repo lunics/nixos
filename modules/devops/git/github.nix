@@ -1,5 +1,5 @@
 {
-  flake.aspects.git.homeManager = { config, pkgs, ... }:{
+  flake.aspects.github.homeManager = { config, pkgs, ... }:{
     programs.gh = {
       enable   = true;
       # gitCredentialHelper.enable = true;
