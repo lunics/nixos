@@ -1,5 +1,6 @@
 {
-  flake.aspects.disk.nixos = { config, lib, ... }: with lib; let
+  flake.aspects.disk.nixos = { config, lib, ... }: with lib;
+  let
     _ = config._.disk;
 
     _subvolumes = {
@@ -32,7 +33,7 @@
             mountOptions = ["nodev" "nosuid" "noexec" "noauto" "x-systemd.automount" "x-systemd.idle-timeout=10min"] ++ _.btrfs_opts;
           };
         }
-        _.subvolumes
+        _.btrfs-subvol
       ];
     };
   in {

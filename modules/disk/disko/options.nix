@@ -46,7 +46,7 @@
         type    = types.listOf types.str;
         default = ["compress=zstd" "noatime" "lazytime" "space_cache=v2" "ssd"];
       };
-      subvolumes = mkOption {    # merged into the disko btrfs layout, each aspect declares its own
+      btrfs-subvol = mkOption {    # merged into the disko btrfs layout, each aspect declares its own
         type = types.attrsOf (types.submodule {
           freeformType = types.attrs;    # the other disko subvolume options stay reachable
           options = {

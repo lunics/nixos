@@ -71,7 +71,7 @@
         };
 
         # merged into the btrfs layout by the disk aspect, the data dir lives there
-        _.disk.subvolumes."/kubernetes".mountpoint = config._.kube.btrfs-subvol;
+        _.disk.btrfs-subvol."/kubernetes".mountpoint = config._.kube.btrfs-subvol;
 
         # the node password must outlive an ephemeral /etc or the server rejects the node
         systemd.tmpfiles.rules = [

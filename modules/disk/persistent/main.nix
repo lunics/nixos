@@ -1,7 +1,7 @@
 {
   flake.aspects.persistent.nixos = { config, ... }:{
     # nested in the /nix subvolume, reachable without a mount since /nix is mounted in the initrd
-    _.disk.subvolumes.${config._.persistent-system.dest} = {};
+    _.disk.btrfs-subvol.${config._.persistent-system.dest} = {};
 
     # /var/log and /mnt/snapshots are btrfs subvolumes of their own, they must not be bind mounted over
     _.persistent-system = {

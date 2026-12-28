@@ -7,7 +7,7 @@
     _dir   = config._.swap-dir;
   in {
     # no compression, the swapfiles stay nocow and must never be snapshotted
-    _.disk.subvolumes."/swap" = mkIf (_zram.enable || _hiber.enable) {
+    _.disk.btrfs-subvol."/swap" = mkIf (_zram.enable || _hiber.enable) {
       mountpoint   = _dir;
       mountOptions = ["rw" "nodev" "nosuid" "noexec" "noatime"];
     };
