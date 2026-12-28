@@ -25,6 +25,7 @@
           ] ++ lib.optionals server [
             "--write-kubeconfig-mode \"0600\""  # /etc/rancher/k3s/k3s.yaml
             "--tls-san ${config._.hostname}"    # required to use the API server by its hostname
+            "--default-local-storage-path ${config._.kube.btrfs-subvol}/storage"   # the kubernetes/storage subvolume
             "--disable traefik"
             "--cluster-cidr 10.42.0.0/16"       # IPv4/IPv6 network CIDRs to use for pod IPs
             "--service-cidr 10.43.0.0/24"       # IPv4/IPv6 network CIDRs to use for services
@@ -70,8 +71,7 @@
           # environmentFile = # file path containing environment variables
         };
 
-        # merged into the btrfs layout by the disk aspect, the data dir lives there
-        _.disk.btrfs-subvol."/kubernetes".mountpoint = config._.kube.btrfs-subvol;
+        _.kube.containerd = "${config._.k3s.data-dir}/agent/containerd";   # fixed by k3s
 
         # the node password must outlive an ephemeral /etc or the server rejects the node
         systemd.tmpfiles.rules = [

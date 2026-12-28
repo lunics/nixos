@@ -5,6 +5,11 @@
       type    = types.str;
       default = "/var/lib/kubernetes";
     };
+    # containerd root of the distribution, the kubernetes/containerd subvolume is mounted there, empty: none
+    options._.kube.containerd = mkOption {
+      type    = types.str;
+      default = "";
+    };
     # longhorn storage, needs the iscsi initiator on every node
     options._.longhorn = mkOption {
       type    = types.bool;
