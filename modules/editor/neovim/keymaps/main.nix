@@ -51,8 +51,7 @@
       -- map("n", "q",           ":call CloseOrQuit()<CR> zz")           -- close buffer 
       -- map("n", "Q",           ":wqall! <CR>")        -- q or Q is considered as same Q
       -- map("i", "<C-q>",       "<Esc> :qa <CR>")       -- quit from insert mode
-      map("n", "<C-q>",       ":wqa <CR>")              -- quit from insert mode
-      -- map("n", "<S-q>",       ":wqa <CR>")            -- quit from normal mode
+      map("n", "Q",           ":wqa <CR>")              -- save all and quit, from normal mode
       map("n", "<C-w>",       ":bd <CR> zz")            -- close buffer
       map("i", "<C-w> <Esc>", ":bd <CR> zz")            -- close buffer
     ''; 
