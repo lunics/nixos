@@ -4,6 +4,8 @@
       desktop
       file-explorer
       git
+      github
+      lazygit
       home
       ssh
       nix

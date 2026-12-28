@@ -12,6 +12,8 @@
       nixvim
       file-explorer
       git
+      github
+      lazygit
       media
       messaging
       # misc

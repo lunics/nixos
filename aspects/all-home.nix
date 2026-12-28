@@ -17,6 +17,8 @@
       gaming
       steam
       git
+      github
+      lazygit
       media
       messaging
       # misc

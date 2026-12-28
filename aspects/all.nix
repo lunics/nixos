@@ -51,6 +51,8 @@
       file-explorer
       gaming
       git
+      github
+      lazygit
       media
       messaging
       # misc
