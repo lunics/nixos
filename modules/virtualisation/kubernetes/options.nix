@@ -11,6 +11,7 @@
       default = "";
     };
     # longhorn storage, needs the iscsi initiator on every node
+    ## /var/lib/longhorn sits on the ephemeral root, give it a btrfs subvolume with data-cow = false
     options._.longhorn = mkOption {
       type    = types.bool;
       default = false;
