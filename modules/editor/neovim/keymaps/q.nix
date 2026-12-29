@@ -13,8 +13,9 @@
       -- the buffer on screen is never deleted: it is replaced first, so the layout stays
       -- the file tree panel (runeword-filetree) is left alone, as in Runeword
       local function code_wins()                                  -- windows of this tabpage but the file tree
-        return vim.tbl_filter(function(w)
-          return vim.bo[vim.api.nvim_win_get_buf(w)].filetype ~= "filetree"
+        return vim.tbl_filter(function(w)                         -- and the floats (noice, notify, smear-cursor)
+          return vim.api.nvim_win_get_config(w).relative == ""
+            and vim.bo[vim.api.nvim_win_get_buf(w)].filetype ~= "filetree"
         end, vim.api.nvim_tabpage_list_wins(0))
       end
 
