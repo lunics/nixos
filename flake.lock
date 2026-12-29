@@ -1770,6 +1770,7 @@
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "systems": "systems_4",
+        "terranix": "terranix",
         "wsl": "wsl",
         "yt-x": "yt-x",
         "zen-browser": "zen-browser"
@@ -1926,6 +1927,35 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "terranix": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "import-tree": [
+          "import-tree"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "systems": [
+          "systems"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797701801,
+        "narHash": "sha256-Rw5RJBWdYlVCcIcjBF0+Y0pQ6V1ojRReGmNiKjqC87o=",
+        "owner": "terranix",
+        "repo": "terranix",
+        "rev": "c2430134d3d754ac0da3ff745c25d2cb3d037ccb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "terranix",
+        "repo": "terranix",
         "type": "github"
       }
     },
